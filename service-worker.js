@@ -1,4 +1,4 @@
-const CACHE_NAME = "sfdc-sprint-v39";
+const CACHE_NAME = "sfdc-sprint-v40";
 const APP_SHELL = [
   "./",
   "./index.html",
