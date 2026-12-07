@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "build": "node --check server.mjs && node --check app.js",
-    "lint": "node --check server.mjs && node --check app.js"
+    "build": "node --check server.mjs && node --check app.js && node --check interview-points.js && node --check code-lab.js && node --check scenario-architect.js && node --check mock-studio.js",
+    "lint": "node --check server.mjs && node --check app.js && node --check interview-points.js && node --check code-lab.js && node --check scenario-architect.js && node --check mock-studio.js"
   }
 }

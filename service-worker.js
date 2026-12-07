@@ -1,10 +1,13 @@
-const CACHE_NAME = "sfdc-sprint-v36";
+const CACHE_NAME = "sfdc-sprint-v39";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
   "./interview-points.js",
+  "./code-lab.js",
+  "./scenario-architect.js",
+  "./mock-studio.js",
   "./app.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
@@ -96,7 +99,14 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.endsWith("/app.js") || url.pathname.endsWith("/styles.css")) {
+  if (
+    url.pathname.endsWith("/app.js") ||
+    url.pathname.endsWith("/code-lab.js") ||
+    url.pathname.endsWith("/scenario-architect.js") ||
+    url.pathname.endsWith("/mock-studio.js") ||
+    url.pathname.endsWith("/interview-points.js") ||
+    url.pathname.endsWith("/styles.css")
+  ) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       try {

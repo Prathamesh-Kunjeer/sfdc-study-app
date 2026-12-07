@@ -46,8 +46,37 @@
       tag: "Prompt scan",
       action: "Open quick answer prompts.",
       result: "Speak crisp points fast."
+    },
+    {
+      mode: "codelab",
+      title: "Code Lab",
+      tag: "4–5 YoE Bug Hunt",
+      action: "Flag buggy lines & spot production defects.",
+      result: "Compare with refactored senior Apex/LWC."
+    },
+    {
+      mode: "architect",
+      title: "Architect",
+      tag: "Trade-Off Matrix",
+      action: "Solve system design & LDV trade-offs.",
+      result: "Master Flow vs Apex, Async, & Security."
+    },
+    {
+      mode: "mock",
+      title: "Mock & STAR",
+      tag: "STAR + Timed Panel",
+      action: "Rehearse project stories & timed mock rounds.",
+      result: "Sync weak topics straight to Revise."
     }
   ];
+  const codeLabChallenges = Array.isArray(window.CODE_LAB_CHALLENGES) ? window.CODE_LAB_CHALLENGES : [];
+  const codeLabStorageKey = "sfdc-codelab-progress";
+  const architectScenarios = Array.isArray(window.ARCHITECT_SCENARIOS) ? window.ARCHITECT_SCENARIOS : [];
+  const architectStorageKey = "sfdc-architect-progress";
+  const starStories = Array.isArray(window.STAR_PROJECT_STORIES) ? window.STAR_PROJECT_STORIES : [];
+  const starStorageKey = "sfdc-star-custom-pitches";
+  const mockBank = Array.isArray(window.MOCK_INTERVIEW_BANK) ? window.MOCK_INTERVIEW_BANK : [];
+  const mockStorageKey = "sfdc-mock-rubric-progress";
   const plans = {
     sprint15: [
       {
@@ -168,9 +197,38 @@
     dockHidden: false,
     tourOpen: false,
     theme: loadTheme(),
-    progress: loadProgress()
+    progress: loadProgress(),
+    codeLabCategory: "All",
+    codeLabChallengeId: codeLabChallenges[0]?.id || "",
+    codeLabFlaggedLines: [],
+    codeLabSelectedOptions: [],
+    codeLabSubmitted: false,
+    codeLabEvaluation: null,
+    codeLabProgress: loadCodeLabProgress(),
+    architectCategory: "All",
+    architectScenarioId: architectScenarios[0]?.id || "",
+    architectSelectedChoiceId: "",
+    architectSelectedGuardrails: [],
+    architectSubmitted: false,
+    architectEvaluation: null,
+    architectProgress: loadArchitectProgress(),
+    mockSubtab: "star",
+    starStoryId: starStories[0]?.id || "",
+    starCustomPitches: loadStarCustomPitches(),
+    starEvaluation: null,
+    starTimerSec: 90,
+    starTimerRunning: false,
+    mockTrack: "All",
+    mockQuestionId: mockBank[0]?.id || "",
+    mockScratchpadByQ: {},
+    mockRevealedByQ: {},
+    mockCheckedRubricsByQ: loadMockRubricProgress(),
+    mockTimerSec: mockBank[0]?.timeSeconds || 120,
+    mockTimerRunning: false
   };
   let timerId = null;
+  let starTimerId = null;
+  let mockTimerId = null;
   let touchStartX = 0;
   let touchStartY = 0;
   let touchStartTime = 0;
@@ -308,7 +366,111 @@
     sheetDragHandle: document.getElementById("sheetDragHandle"),
     mobileSheetBackdrop: document.getElementById("mobileSheetBackdrop"),
     zoomHud: document.getElementById("zoomHud"),
-    zoomHudValue: document.getElementById("zoomHudValue")
+    zoomHudValue: document.getElementById("zoomHudValue"),
+    codeLabPanel: document.getElementById("codeLabPanel"),
+    codeLabSolvedCount: document.getElementById("codeLabSolvedCount"),
+    resetCodeLabProgressBtn: document.getElementById("resetCodeLabProgressBtn"),
+    codeLabCategoryBar: document.getElementById("codeLabCategoryBar"),
+    codeLabChallengeRail: document.getElementById("codeLabChallengeRail"),
+    codeLabCategoryBadge: document.getElementById("codeLabCategoryBadge"),
+    codeLabDifficultyBadge: document.getElementById("codeLabDifficultyBadge"),
+    codeLabOpenRelatedBtn: document.getElementById("codeLabOpenRelatedBtn"),
+    codeLabTitle: document.getElementById("codeLabTitle"),
+    codeLabScenario: document.getElementById("codeLabScenario"),
+    codeLabInstructions: document.getElementById("codeLabInstructions"),
+    codeLabFileName: document.getElementById("codeLabFileName"),
+    codeLabLanguageTag: document.getElementById("codeLabLanguageTag"),
+    codeLabFlaggedSummary: document.getElementById("codeLabFlaggedSummary"),
+    codeLabClearFlagsBtn: document.getElementById("codeLabClearFlagsBtn"),
+    codeLabCodeViewer: document.getElementById("codeLabCodeViewer"),
+    codeLabSelectedOptsCount: document.getElementById("codeLabSelectedOptsCount"),
+    codeLabOptionsList: document.getElementById("codeLabOptionsList"),
+    submitCodeReviewBtn: document.getElementById("submitCodeReviewBtn"),
+    revealCodeReviewBtn: document.getElementById("revealCodeReviewBtn"),
+    resetCodeReviewBtn: document.getElementById("resetCodeReviewBtn"),
+    nextCodeChallengeBtn: document.getElementById("nextCodeChallengeBtn"),
+    codeLabFeedbackPanel: document.getElementById("codeLabFeedbackPanel"),
+    codeLabScoreVerdict: document.getElementById("codeLabScoreVerdict"),
+    codeLabScoreTitle: document.getElementById("codeLabScoreTitle"),
+    codeLabScoreDetail: document.getElementById("codeLabScoreDetail"),
+    codeLabScoreBadge: document.getElementById("codeLabScoreBadge"),
+    codeLabRefactoredCode: document.getElementById("codeLabRefactoredCode"),
+    codeLabInterviewerProbe: document.getElementById("codeLabInterviewerProbe"),
+    architectPanel: document.getElementById("architectPanel"),
+    architectSolvedCount: document.getElementById("architectSolvedCount"),
+    resetArchitectProgressBtn: document.getElementById("resetArchitectProgressBtn"),
+    architectCategoryBar: document.getElementById("architectCategoryBar"),
+    architectScenarioRail: document.getElementById("architectScenarioRail"),
+    architectCategoryBadge: document.getElementById("architectCategoryBadge"),
+    architectDifficultyBadge: document.getElementById("architectDifficultyBadge"),
+    architectOpenRelatedBtn: document.getElementById("architectOpenRelatedBtn"),
+    architectTitle: document.getElementById("architectTitle"),
+    architectPrompt: document.getElementById("architectPrompt"),
+    architectConstraintsList: document.getElementById("architectConstraintsList"),
+    architectChoicesList: document.getElementById("architectChoicesList"),
+    architectSelectedGrCount: document.getElementById("architectSelectedGrCount"),
+    architectGuardrailsList: document.getElementById("architectGuardrailsList"),
+    submitArchitectBtn: document.getElementById("submitArchitectBtn"),
+    revealArchitectBtn: document.getElementById("revealArchitectBtn"),
+    resetArchitectBtn: document.getElementById("resetArchitectBtn"),
+    nextArchitectBtn: document.getElementById("nextArchitectBtn"),
+    architectFeedbackPanel: document.getElementById("architectFeedbackPanel"),
+    architectScoreVerdict: document.getElementById("architectScoreVerdict"),
+    architectScoreTitle: document.getElementById("architectScoreTitle"),
+    architectScoreDetail: document.getElementById("architectScoreDetail"),
+    architectScoreBadge: document.getElementById("architectScoreBadge"),
+    architectMatrixTable: document.getElementById("architectMatrixTable"),
+    architectCurveball: document.getElementById("architectCurveball"),
+    mockStudioPanel: document.getElementById("mockStudioPanel"),
+    mockTabStarBtn: document.getElementById("mockTabStarBtn"),
+    mockTabSimBtn: document.getElementById("mockTabSimBtn"),
+    starStudioSection: document.getElementById("starStudioSection"),
+    starStoryRail: document.getElementById("starStoryRail"),
+    starDomainBadge: document.getElementById("starDomainBadge"),
+    starRoleBadge: document.getElementById("starRoleBadge"),
+    starOpenRelatedBtn: document.getElementById("starOpenRelatedBtn"),
+    starStoryTitle: document.getElementById("starStoryTitle"),
+    starElevatorHook: document.getElementById("starElevatorHook"),
+    starBlueprintSituation: document.getElementById("starBlueprintSituation"),
+    starBlueprintTask: document.getElementById("starBlueprintTask"),
+    starBlueprintAction: document.getElementById("starBlueprintAction"),
+    starBlueprintResult: document.getElementById("starBlueprintResult"),
+    starGrillList: document.getElementById("starGrillList"),
+    starPitchTimerDisplay: document.getElementById("starPitchTimerDisplay"),
+    starPitchTimerBtn: document.getElementById("starPitchTimerBtn"),
+    starInputSituation: document.getElementById("starInputSituation"),
+    starInputTask: document.getElementById("starInputTask"),
+    starInputAction: document.getElementById("starInputAction"),
+    starInputResult: document.getElementById("starInputResult"),
+    gradeStarPitchBtn: document.getElementById("gradeStarPitchBtn"),
+    loadTemplateToStarBtn: document.getElementById("loadTemplateToStarBtn"),
+    starEvaluationBox: document.getElementById("starEvaluationBox"),
+    starScoreLabel: document.getElementById("starScoreLabel"),
+    starSpeakMeta: document.getElementById("starSpeakMeta"),
+    starRubricChecks: document.getElementById("starRubricChecks"),
+    mockSimulatorSection: document.getElementById("mockSimulatorSection"),
+    mockTrackBar: document.getElementById("mockTrackBar"),
+    mockQuestionTrackBadge: document.getElementById("mockQuestionTrackBadge"),
+    mockQuestionProgressBadge: document.getElementById("mockQuestionProgressBadge"),
+    mockCountdownDisplay: document.getElementById("mockCountdownDisplay"),
+    mockTimerToggleBtn: document.getElementById("mockTimerToggleBtn"),
+    mockTimerResetBtn: document.getElementById("mockTimerResetBtn"),
+    mockQuestionPrompt: document.getElementById("mockQuestionPrompt"),
+    mockAnswerScratchpad: document.getElementById("mockAnswerScratchpad"),
+    mockRevealRubricBtn: document.getElementById("mockRevealRubricBtn"),
+    mockPrevQuestionBtn: document.getElementById("mockPrevQuestionBtn"),
+    mockNextQuestionBtn: document.getElementById("mockNextQuestionBtn"),
+    mockRubricCard: document.getElementById("mockRubricCard"),
+    mockCheckAllRubricBtn: document.getElementById("mockCheckAllRubricBtn"),
+    mockRubricList: document.getElementById("mockRubricList"),
+    mockModelAnswerText: document.getElementById("mockModelAnswerText"),
+    mockSessionVerdict: document.getElementById("mockSessionVerdict"),
+    mockSessionScoreTitle: document.getElementById("mockSessionScoreTitle"),
+    mockSessionScoreDetail: document.getElementById("mockSessionScoreDetail"),
+    mockSessionScoreBadge: document.getElementById("mockSessionScoreBadge"),
+    mockQuestionBreakdownList: document.getElementById("mockQuestionBreakdownList"),
+    mockSyncWeakToReviseBtn: document.getElementById("mockSyncWeakToReviseBtn"),
+    mockResetSessionBtn: document.getElementById("mockResetSessionBtn")
   };
 
   function loadProgress() {
@@ -337,6 +499,70 @@
 
   function saveProgress() {
     localStorage.setItem("sfdc-study-progress", JSON.stringify(state.progress));
+  }
+
+  function loadCodeLabProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(codeLabStorageKey) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveCodeLabProgress() {
+    try {
+      localStorage.setItem(codeLabStorageKey, JSON.stringify(state.codeLabProgress));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }
+
+  function loadArchitectProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(architectStorageKey) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveArchitectProgress() {
+    try {
+      localStorage.setItem(architectStorageKey, JSON.stringify(state.architectProgress));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }
+
+  function loadStarCustomPitches() {
+    try {
+      return JSON.parse(localStorage.getItem(starStorageKey) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveStarCustomPitches() {
+    try {
+      localStorage.setItem(starStorageKey, JSON.stringify(state.starCustomPitches));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }
+
+  function loadMockRubricProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(mockStorageKey) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveMockRubricProgress() {
+    try {
+      localStorage.setItem(mockStorageKey, JSON.stringify(state.mockCheckedRubricsByQ));
+    } catch {
+      // Ignore storage quota issues
+    }
   }
 
   function resetProgress() {
@@ -471,11 +697,21 @@
 
   function curatedPointForAsset(asset) {
     if (!asset || !Array.isArray(window.INTERVIEW_TALKING_POINTS)) return null;
-    const haystack = `${asset.title} ${asset.fileName} ${asset.topic}`.toLowerCase();
+    const byId = window.INTERVIEW_TALKING_POINTS.find((item) => item.assetId && item.assetId === asset.id);
+    if (byId) return byId;
+    const haystack = `${asset.title} ${asset.fileName} ${asset.topic} ${asset.path || ""}`.toLowerCase();
     return window.INTERVIEW_TALKING_POINTS.find((item) => {
-      return item.patterns.some((pattern) => pattern.test(haystack));
+      return Array.isArray(item.patterns) && item.patterns.some((pattern) => pattern.test(haystack));
     }) || null;
   }
+
+  const curatedStageLabels = [
+    "Senior Interview Question",
+    "30-Second Pitch",
+    "Real-World Scenario / STAR",
+    "Senior Follow-Up Probe",
+    "Production Gotcha / Trap"
+  ];
 
   function promptsForAsset(asset) {
     const curated = curatedPointForAsset(asset);
@@ -729,12 +965,18 @@
     const title = asset.title.toLowerCase();
     const topic = asset.topic.toLowerCase();
     const fileName = asset.fileName.toLowerCase();
+    const curated = curatedPointForAsset(asset);
+    const curatedTitle = curated?.title?.toLowerCase() || "";
+    const curatedBody = curated
+      ? `${curated.question} ${curated.answer30s} ${curated.example} ${curated.followUp} ${curated.gotcha}`.toLowerCase()
+      : "";
     let score = 0;
     if (topic === query) score += 100;
     if (topic.includes(query)) score += 70;
-    if (title.startsWith(query)) score += 55;
-    if (title.includes(query)) score += 35;
+    if (title.startsWith(query) || curatedTitle.startsWith(query)) score += 55;
+    if (title.includes(query) || curatedTitle.includes(query)) score += 35;
     if (fileName.includes(query)) score += 15;
+    if (curatedBody.includes(query)) score += 20;
     return score;
   }
 
@@ -746,6 +988,13 @@
       "\"": "&quot;",
       "'": "&#39;"
     }[character]));
+  }
+
+  function formatRichText(value) {
+    return escapeHtml(value)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\n/g, "<br>");
   }
 
   function topicIcon(topic) {
@@ -774,7 +1023,10 @@
       browse: '<path d="M5 4h14v3H5V4Zm0 5h6v11H5V9Zm8 0h6v5h-6V9Zm0 7h6v4h-6v-4Z"/>',
       sprint: '<path d="m13 2-8 11h5l-1 9 10-13h-5l-1-7Z"/>',
       plan: '<path d="M7 3h10v2h3v16H4V5h3V3Zm0 4H6v12h12V7h-1v2h-2V7H9v2H7V7Zm1 5h8v2H8v-2Zm0 4h5v2H8v-2Z"/>',
-      cheatsheet: '<path d="M6 3h9l3 3v15H6V3Zm8 2.5V7h1.5L14 5.5ZM8 9h8v2H8V9Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z"/>'
+      cheatsheet: '<path d="M6 3h9l3 3v15H6V3Zm8 2.5V7h1.5L14 5.5ZM8 9h8v2H8V9Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z"/>',
+      codelab: '<path d="m8.8 7.2-4.1 4.1 4.1 4.1-1.4 1.4L1.9 11.3l5.5-5.5 1.4 1.4Zm6.4 0 1.4-1.4 5.5 5.5-5.5 5.5-1.4-1.4 4.1-4.1-4.1-4.1ZM13.7 4l1.9.6L10.3 20l-1.9-.6L13.7 4Z"/>',
+      architect: '<path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.5 3.6L12 11.5 5.5 7.9 12 4.3ZM5 9.8l6 3.4v6.3l-6-3.3V9.8Zm8 9.7v-6.3l6-3.4v6.4l-6 3.3Z"/>',
+      mock: '<path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/>'
     };
     const path = icons[mode] || icons.browse;
     return `<span class="tour-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${path}</svg></span>`;
@@ -797,7 +1049,11 @@
     const matches = assets.filter((asset) => {
       const progress = assetProgress(asset.id);
       const matchesProgressFilter = !state.progressFilter || Boolean(progress[state.progressFilter]);
-      const haystack = `${asset.title} ${asset.topic} ${asset.fileName}`.toLowerCase();
+      const curated = curatedPointForAsset(asset);
+      const curatedText = curated
+        ? `${curated.title} ${curated.question} ${curated.answer30s} ${curated.example} ${curated.followUp} ${curated.gotcha}`
+        : "";
+      const haystack = `${asset.title} ${asset.topic} ${asset.fileName} ${curatedText}`.toLowerCase();
       const matchesTopic = hasQuery || state.topic === "All" || asset.topic === state.topic;
       const matchesSearch = !query || haystack.includes(query);
       const matchesSprint = state.mode !== "sprint" || sprintTopics.some((term) => haystack.includes(term));
@@ -975,37 +1231,40 @@
     if (els.assetType) {
       els.assetType.textContent = asset.type === "pdf" ? "PDF" : "Image";
     }
-    els.recallPromptMeta.textContent = `Flashcard ${prompt.index + 1} of ${prompt.prompts.length}`;
-    els.recallQuestion.textContent = prompt.text;
-    els.flashcardMeta.textContent = `Flashcard ${prompt.index + 1} of ${prompt.prompts.length}`;
-    els.flashcardQuestion.textContent = prompt.text;
+    const curated = curatedPointForAsset(asset);
+    const stageBadge = curated && curatedStageLabels[prompt.index]
+      ? ` • ${curatedStageLabels[prompt.index]}`
+      : "";
+    els.recallPromptMeta.textContent = `Flashcard ${prompt.index + 1} of ${prompt.prompts.length}${stageBadge}`;
+    els.recallQuestion.innerHTML = formatRichText(prompt.text);
+    els.flashcardMeta.textContent = `Flashcard ${prompt.index + 1} of ${prompt.prompts.length}${stageBadge}`;
+    els.flashcardQuestion.innerHTML = formatRichText(prompt.text);
     els.checklistToggleBtn.textContent = state.checklistVisible ? "Hide checklist" : "Show checklist";
     els.answerChecklist.classList.toggle("hidden", !state.checklistVisible);
     els.answerChecklistItems.innerHTML = "";
-    const curated = curatedPointForAsset(asset);
     if (curated) {
       const card = document.createElement("div");
       card.className = "interview-point-card";
       card.innerHTML = `
         <div class="talking-point-item point-question">
           <strong>🎯 Interview Question</strong>
-          <p>${escapeHtml(curated.question)}</p>
+          <p>${formatRichText(curated.question)}</p>
         </div>
         <div class="talking-point-item point-answer">
           <strong>⚡ 30-Second Pitch</strong>
-          <p>${escapeHtml(curated.answer30s)}</p>
+          <p>${formatRichText(curated.answer30s)}</p>
         </div>
         <div class="talking-point-item point-example">
           <strong>🏢 Real-World Example</strong>
-          <p>${escapeHtml(curated.example)}</p>
+          <p>${formatRichText(curated.example)}</p>
         </div>
         <div class="talking-point-item point-followup">
           <strong>🔍 Senior Follow-Up</strong>
-          <p>${escapeHtml(curated.followUp)}</p>
+          <p>${formatRichText(curated.followUp)}</p>
         </div>
         <div class="talking-point-item point-gotcha">
           <strong>⚠️ Common Trap / Gotcha</strong>
-          <p>${escapeHtml(curated.gotcha)}</p>
+          <p>${formatRichText(curated.gotcha)}</p>
         </div>
       `;
       els.answerChecklistItems.appendChild(card);
@@ -1168,16 +1427,26 @@
       section.appendChild(title);
 
       topicAssets.forEach((asset) => {
+        const curated = curatedPointForAsset(asset);
         const prompts = promptsForAsset(asset).slice(0, 3);
-        promptCount += isMobileExperience() ? 1 : prompts.length;
+        promptCount += isMobileExperience() ? 1 : (curated ? 4 : prompts.length);
         const item = document.createElement("button");
         item.className = "cheatsheet-item";
-        item.innerHTML = `<strong>${cleanTitle(asset)}</strong>`;
+        const displayTitle = curated ? `${cleanTitle(asset)} — ${curated.title}` : cleanTitle(asset);
+        item.innerHTML = `<strong>${escapeHtml(displayTitle)}</strong>`;
         if (!isMobileExperience()) {
           const listEl = document.createElement("ul");
-          prompts.forEach((promptText) => {
+          const cheatPoints = curated
+            ? [
+                `🎯 Q: ${curated.question}`,
+                `⚡ 30s Pitch: ${curated.answer30s}`,
+                `🏢 Scenario: ${curated.example}`,
+                `⚠️ Gotcha: ${curated.gotcha}`
+              ]
+            : prompts;
+          cheatPoints.forEach((promptText) => {
             const li = document.createElement("li");
-            li.textContent = promptText;
+            li.innerHTML = formatRichText(promptText);
             listEl.appendChild(li);
           });
           item.appendChild(listEl);
@@ -1193,7 +1462,7 @@
       els.cheatSheetGrid.appendChild(section);
     });
 
-    els.cheatSheetSummary.textContent = isMobileExperience() ? `${promptCount} topics` : `${promptCount} prompts`;
+    els.cheatSheetSummary.textContent = isMobileExperience() ? `${promptCount} topics` : `${list.length} senior sheets (${promptCount} talking points)`;
   }
 
   function renderGrid(list) {
@@ -1304,10 +1573,33 @@
     renderProgressCounts();
     renderPlan();
     updateMobileControls();
-    els.studyLayout.classList.toggle("hidden", state.mode === "cheatsheet");
-    els.cheatSheetPanel.classList.toggle("hidden", state.mode !== "cheatsheet");
-    els.queueSection.classList.toggle("hidden", state.mode === "cheatsheet");
-    if (state.mode === "cheatsheet") {
+    const isCheatSheet = state.mode === "cheatsheet";
+    const isCodeLab = state.mode === "codelab";
+    const isArchitect = state.mode === "architect";
+    const isMock = state.mode === "mock";
+    const isCustomMode = isCheatSheet || isCodeLab || isArchitect || isMock;
+    els.studyLayout.classList.toggle("hidden", isCustomMode);
+    els.cheatSheetPanel.classList.toggle("hidden", !isCheatSheet);
+    if (els.codeLabPanel) {
+      els.codeLabPanel.classList.toggle("hidden", !isCodeLab);
+    }
+    if (els.architectPanel) {
+      els.architectPanel.classList.toggle("hidden", !isArchitect);
+    }
+    if (els.mockStudioPanel) {
+      els.mockStudioPanel.classList.toggle("hidden", !isMock);
+    }
+    els.queueSection.classList.toggle("hidden", isCustomMode);
+    if (isMock) {
+      state.deckComplete = false;
+      renderMockStudio();
+    } else if (isArchitect) {
+      state.deckComplete = false;
+      renderArchitect();
+    } else if (isCodeLab) {
+      state.deckComplete = false;
+      renderCodeLab();
+    } else if (isCheatSheet) {
       state.deckComplete = false;
       renderCheatSheet();
     } else if (!asset) {
@@ -1375,7 +1667,991 @@
 
   function modeLabel() {
     if (state.mode === "recall") return "Recall";
+    if (state.mode === "codelab") return "Code Lab";
+    if (state.mode === "architect") return "Architect";
+    if (state.mode === "mock") return "Mock & STAR";
     return state.mode === "cheatsheet" ? "Cheat" : state.mode.charAt(0).toUpperCase() + state.mode.slice(1);
+  }
+
+  function formatSecondsClock(seconds) {
+    const safe = Math.max(0, Math.floor(seconds || 0));
+    const mins = String(Math.floor(safe / 60)).padStart(2, "0");
+    const secs = String(safe % 60).padStart(2, "0");
+    return `${mins}:${secs}`;
+  }
+
+  function stopStarPitchTimer() {
+    if (starTimerId) {
+      window.clearInterval(starTimerId);
+      starTimerId = null;
+    }
+    state.starTimerRunning = false;
+  }
+
+  function toggleStarPitchTimer() {
+    if (state.starTimerRunning) {
+      stopStarPitchTimer();
+      renderStarTimerOnly();
+      return;
+    }
+    if (state.starTimerSec <= 0) {
+      state.starTimerSec = 90;
+    }
+    state.starTimerRunning = true;
+    starTimerId = window.setInterval(() => {
+      state.starTimerSec = Math.max(0, state.starTimerSec - 1);
+      if (state.starTimerSec === 0) {
+        stopStarPitchTimer();
+      }
+      renderStarTimerOnly();
+    }, 1000);
+    renderStarTimerOnly();
+  }
+
+  function renderStarTimerOnly() {
+    if (!els.starPitchTimerDisplay || !els.starPitchTimerBtn) return;
+    els.starPitchTimerDisplay.textContent = formatSecondsClock(state.starTimerSec);
+    els.starPitchTimerBtn.textContent = state.starTimerRunning
+      ? "Pause Timer"
+      : state.starTimerSec < 90 && state.starTimerSec > 0
+        ? "Resume Timer"
+        : "Start 90s Timer";
+    const pill = els.starPitchTimerDisplay.closest(".star-timer-pill");
+    if (pill) {
+      pill.classList.toggle("timer-warning", state.starTimerSec <= 15);
+    }
+  }
+
+  function currentStarStory() {
+    return starStories.find((s) => s.id === state.starStoryId) || starStories[0] || null;
+  }
+
+  function activeStarPitchForStory(story) {
+    if (!story) return { situation: "", task: "", action: "", result: "" };
+    const saved = state.starCustomPitches[story.id];
+    if (saved && (saved.situation || saved.task || saved.action || saved.result)) {
+      return saved;
+    }
+    return {
+      situation: story.situation || "",
+      task: story.task || "",
+      action: story.action || "",
+      result: story.result || ""
+    };
+  }
+
+  function selectStarStory(storyId) {
+    state.starStoryId = storyId;
+    stopStarPitchTimer();
+    state.starTimerSec = 90;
+    const story = currentStarStory();
+    const pitch = activeStarPitchForStory(story);
+    if (typeof window.evaluateStarPitch === "function") {
+      state.starEvaluation = window.evaluateStarPitch(pitch);
+    }
+    renderMockStudio();
+  }
+
+  function syncStarInputsToState() {
+    const story = currentStarStory();
+    if (!story) return;
+    state.starCustomPitches[story.id] = {
+      situation: els.starInputSituation?.value || "",
+      task: els.starInputTask?.value || "",
+      action: els.starInputAction?.value || "",
+      result: els.starInputResult?.value || ""
+    };
+    saveStarCustomPitches();
+  }
+
+  function gradeCurrentStarPitch() {
+    syncStarInputsToState();
+    const story = currentStarStory();
+    const pitch = activeStarPitchForStory(story);
+    if (typeof window.evaluateStarPitch === "function") {
+      state.starEvaluation = window.evaluateStarPitch(pitch);
+    }
+    renderStarEvaluationOnly(pitch);
+  }
+
+  function resetCurrentStarPitchToBlueprint() {
+    const story = currentStarStory();
+    if (!story) return;
+    delete state.starCustomPitches[story.id];
+    saveStarCustomPitches();
+    stopStarPitchTimer();
+    state.starTimerSec = 90;
+    const pitch = activeStarPitchForStory(story);
+    if (typeof window.evaluateStarPitch === "function") {
+      state.starEvaluation = window.evaluateStarPitch(pitch);
+    }
+    renderStarStudio();
+  }
+
+  function renderStarEvaluationOnly(pitch) {
+    if (!els.starEvaluationBox || typeof window.evaluateStarPitch !== "function") return;
+    const evaluation = state.starEvaluation || window.evaluateStarPitch(pitch);
+    state.starEvaluation = evaluation;
+    const passedChecks = (evaluation.checks || []).filter((c) => c.passed).length;
+    const totalChecks = (evaluation.checks || []).length;
+    els.starScoreLabel.textContent = `Pitch Readiness: ${evaluation.scorePercent}% (${passedChecks}/${totalChecks} checks)`;
+    els.starSpeakMeta.textContent = `${evaluation.wordCount} words • ~${evaluation.estimatedSpeakSec}s speaking time`;
+    els.starRubricChecks.innerHTML = "";
+    (evaluation.checks || []).forEach((chk) => {
+      const row = document.createElement("div");
+      row.className = `star-check-item ${chk.passed ? "passed" : "missed"}`;
+      row.innerHTML = `
+        <strong>${chk.passed ? "✓" : "⚠"}</strong>
+        <span>${formatRichText(chk.label)}</span>
+      `;
+      els.starRubricChecks.appendChild(row);
+    });
+  }
+
+  function renderStarStudio() {
+    const story = currentStarStory();
+    if (!story || !els.starStoryRail) return;
+    if (state.starStoryId !== story.id) {
+      state.starStoryId = story.id;
+    }
+
+    // Story selector rail
+    els.starStoryRail.innerHTML = "";
+    starStories.forEach((item, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      const hasCustom = Boolean(state.starCustomPitches[item.id]);
+      chip.className = `codelab-challenge-chip ${item.id === story.id ? "active" : ""}`;
+      chip.innerHTML = `
+        <div class="codelab-chip-top">
+          <span>Deliverable #${idx + 1} • ${escapeHtml(item.domain)}</span>
+          <span class="codelab-chip-status ${hasCustom ? "passed" : ""}">${hasCustom ? "Customized" : "Blueprint"}</span>
+        </div>
+        <strong>${escapeHtml(item.title)}</strong>
+      `;
+      chip.addEventListener("click", () => selectStarStory(item.id));
+      els.starStoryRail.appendChild(chip);
+    });
+
+    // Blueprint details
+    els.starDomainBadge.textContent = story.domain;
+    els.starRoleBadge.textContent = story.roleTag;
+    els.starStoryTitle.textContent = story.title;
+    els.starElevatorHook.innerHTML = formatRichText(story.elevatorHook);
+    els.starBlueprintSituation.innerHTML = formatRichText(story.situation || "");
+    els.starBlueprintTask.innerHTML = formatRichText(story.task || "");
+    els.starBlueprintAction.innerHTML = formatRichText(story.action || "");
+    els.starBlueprintResult.innerHTML = formatRichText(story.result || "");
+
+    // Follow-up grill questions
+    els.starGrillList.innerHTML = "";
+    (story.grillQuestions || []).forEach((item) => {
+      const box = document.createElement("div");
+      box.className = "star-grill-item";
+      box.innerHTML = `
+        <p class="star-grill-q">Q: ${formatRichText(item.q)}</p>
+        <p class="star-grill-a">${formatRichText(item.a)}</p>
+      `;
+      els.starGrillList.appendChild(box);
+    });
+
+    // Form inputs
+    const pitch = activeStarPitchForStory(story);
+    if (els.starInputSituation) els.starInputSituation.value = pitch.situation;
+    if (els.starInputTask) els.starInputTask.value = pitch.task;
+    if (els.starInputAction) els.starInputAction.value = pitch.action;
+    if (els.starInputResult) els.starInputResult.value = pitch.result;
+
+    renderStarTimerOnly();
+    renderStarEvaluationOnly(pitch);
+  }
+
+  function filteredMockQuestions() {
+    if (state.mockTrack === "All") return mockBank;
+    return mockBank.filter((q) => q.track === state.mockTrack);
+  }
+
+  function currentMockQuestion() {
+    const list = filteredMockQuestions();
+    return list.find((q) => q.id === state.mockQuestionId) || list[0] || mockBank[0] || null;
+  }
+
+  function stopMockCountdownTimer() {
+    if (mockTimerId) {
+      window.clearInterval(mockTimerId);
+      mockTimerId = null;
+    }
+    state.mockTimerRunning = false;
+  }
+
+  function toggleMockCountdownTimer() {
+    if (state.mockTimerRunning) {
+      stopMockCountdownTimer();
+      renderMockTimerOnly();
+      return;
+    }
+    const q = currentMockQuestion();
+    if (state.mockTimerSec <= 0) {
+      state.mockTimerSec = q?.timeLimitSec || 120;
+    }
+    state.mockTimerRunning = true;
+    mockTimerId = window.setInterval(() => {
+      state.mockTimerSec = Math.max(0, state.mockTimerSec - 1);
+      if (state.mockTimerSec === 0) {
+        stopMockCountdownTimer();
+      }
+      renderMockTimerOnly();
+    }, 1000);
+    renderMockTimerOnly();
+  }
+
+  function resetMockCountdownTimer() {
+    stopMockCountdownTimer();
+    const q = currentMockQuestion();
+    state.mockTimerSec = q?.timeLimitSec || 120;
+    renderMockTimerOnly();
+  }
+
+  function renderMockTimerOnly() {
+    if (!els.mockCountdownDisplay || !els.mockTimerToggleBtn) return;
+    els.mockCountdownDisplay.textContent = formatSecondsClock(state.mockTimerSec);
+    els.mockTimerToggleBtn.textContent = state.mockTimerRunning ? "Pause" : "Start Timer";
+    const pill = els.mockCountdownDisplay.closest(".star-timer-pill");
+    if (pill) {
+      pill.classList.toggle("timer-warning", state.mockTimerSec <= 20);
+    }
+  }
+
+  function selectMockQuestion(questionId) {
+    state.mockQuestionId = questionId;
+    const q = currentMockQuestion();
+    stopMockCountdownTimer();
+    state.mockTimerSec = q?.timeLimitSec || 120;
+    renderMockSimulator();
+  }
+
+  function moveMockQuestion(delta) {
+    const list = filteredMockQuestions();
+    if (!list.length) return;
+    const cur = currentMockQuestion();
+    const idx = list.findIndex((item) => item.id === cur?.id);
+    const next = list[(idx + delta + list.length) % list.length];
+    if (next) {
+      selectMockQuestion(next.id);
+    }
+  }
+
+  function toggleMockRubricPoint(questionId, rubricIndex) {
+    const currentList = Array.isArray(state.mockCheckedRubricsByQ[questionId])
+      ? [...state.mockCheckedRubricsByQ[questionId]]
+      : [];
+    const idx = currentList.indexOf(rubricIndex);
+    if (idx >= 0) {
+      currentList.splice(idx, 1);
+    } else {
+      currentList.push(rubricIndex);
+    }
+    state.mockCheckedRubricsByQ[questionId] = currentList;
+    saveMockRubricProgress();
+    renderMockSimulator();
+  }
+
+  function checkAllCurrentMockRubricPoints() {
+    const q = currentMockQuestion();
+    if (!q) return;
+    state.mockCheckedRubricsByQ[q.id] = (q.rubricPoints || []).map((_, idx) => idx);
+    state.mockRevealedByQ[q.id] = true;
+    saveMockRubricProgress();
+    renderMockSimulator();
+  }
+
+  function syncWeakMockTopicsToReviseQueue() {
+    if (typeof window.evaluateMockInterviewSession !== "function") return;
+    const sessionEval = window.evaluateMockInterviewSession(mockBank, state.mockCheckedRubricsByQ);
+    const weakIds = sessionEval.weakAssetIds || [];
+    if (!weakIds.length) {
+      showDecisionToast("All mock topics are at >=75% readiness!");
+      return;
+    }
+    let flaggedCount = 0;
+    weakIds.forEach((assetId) => {
+      if (assets.some((a) => a.id === assetId)) {
+        const prog = assetProgress(assetId);
+        prog.weak = true;
+        prog.reviewed = false;
+        flaggedCount += 1;
+      }
+    });
+    saveProgress();
+    renderProgressCounts();
+    showDecisionToast(`Flagged ${flaggedCount} topic${flaggedCount === 1 ? "" : "s"} in Revise queue`);
+  }
+
+  function renderMockSimulator() {
+    if (!els.mockSimulatorSection || !mockBank.length) return;
+    const question = currentMockQuestion();
+    if (!question) return;
+    if (state.mockQuestionId !== question.id) {
+      state.mockQuestionId = question.id;
+    }
+
+    // Track filter bar
+    const tracks = ["All", ...Array.from(new Set(mockBank.map((q) => q.track)))];
+    els.mockTrackBar.innerHTML = "";
+    tracks.forEach((trk) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `codelab-cat-btn ${state.mockTrack === trk ? "active" : ""}`;
+      const count = trk === "All" ? mockBank.length : mockBank.filter((q) => q.track === trk).length;
+      btn.textContent = `${trk} (${count})`;
+      btn.addEventListener("click", () => {
+        state.mockTrack = trk;
+        const first = filteredMockQuestions()[0];
+        if (first) {
+          selectMockQuestion(first.id);
+        } else {
+          renderMockSimulator();
+        }
+      });
+      els.mockTrackBar.appendChild(btn);
+    });
+
+    const visibleList = filteredMockQuestions();
+    const posIndex = Math.max(0, visibleList.findIndex((q) => q.id === question.id));
+    els.mockQuestionTrackBadge.textContent = question.track;
+    els.mockQuestionProgressBadge.textContent = `Question ${posIndex + 1} of ${visibleList.length}`;
+    els.mockQuestionPrompt.innerHTML = formatRichText(question.question);
+    els.mockAnswerScratchpad.value = state.mockScratchpadByQ[question.id] || "";
+    renderMockTimerOnly();
+
+    const isRevealed = Boolean(state.mockRevealedByQ[question.id]) ||
+      (Array.isArray(state.mockCheckedRubricsByQ[question.id]) && state.mockCheckedRubricsByQ[question.id].length > 0);
+    els.mockRubricCard.classList.toggle("hidden", !isRevealed);
+    els.mockRevealRubricBtn.textContent = isRevealed
+      ? "Rubric & Model Answer Revealed"
+      : "Reveal Interviewer Rubric & Model Answer";
+
+    // Rubric points checklist
+    const checkedSet = new Set(state.mockCheckedRubricsByQ[question.id] || []);
+    els.mockRubricList.innerHTML = "";
+    (question.rubricPoints || []).forEach((rText, rIdx) => {
+      const isChecked = checkedSet.has(rIdx);
+      const card = document.createElement("label");
+      card.className = `defect-option-card ${isChecked ? "selected status-hit" : ""}`.trim();
+      card.innerHTML = `
+        <div class="defect-option-top">
+          <input type="checkbox" class="defect-checkbox" ${isChecked ? "checked" : ""}>
+          <div class="defect-option-body">${formatRichText(rText)}</div>
+        </div>
+      `;
+      const cb = card.querySelector("input");
+      cb.addEventListener("change", () => toggleMockRubricPoint(question.id, rIdx));
+      els.mockRubricList.appendChild(card);
+    });
+
+    els.mockModelAnswerText.innerHTML = formatRichText(question.modelAnswer || "");
+
+    // Overall Session Readiness & Question Breakdown
+    if (typeof window.evaluateMockInterviewSession === "function") {
+      const sessionEval = window.evaluateMockInterviewSession(mockBank, state.mockCheckedRubricsByQ);
+      els.mockSessionVerdict.textContent = sessionEval.verdict;
+      els.mockSessionScoreTitle.textContent = `Overall Score: ${sessionEval.scorePercent}%`;
+      els.mockSessionScoreDetail.textContent = `${sessionEval.earnedPoints} of ${sessionEval.totalPoints} senior rubric points checked across ${mockBank.length} questions.`;
+      els.mockSessionScoreBadge.textContent = `${sessionEval.scorePercent}%`;
+      els.mockSessionScoreBadge.className = `codelab-score-badge ${
+        sessionEval.scorePercent >= 75 ? "passed" : "needs-work"
+      }`;
+
+      els.mockQuestionBreakdownList.innerHTML = "";
+      (sessionEval.questionScores || []).forEach((qScore, idx) => {
+        const itemBtn = document.createElement("button");
+        itemBtn.type = "button";
+        itemBtn.className = `mock-breakdown-item ${qScore.id === question.id ? "active" : ""}`;
+        const isReady = qScore.scorePercent >= 75;
+        itemBtn.innerHTML = `
+          <div class="mock-breakdown-info">
+            <strong>Q${idx + 1} • ${escapeHtml(qScore.track)}</strong>
+            <small>${escapeHtml((qScore.question || "").slice(0, 68))}...</small>
+          </div>
+          <span class="mock-breakdown-pill ${isReady ? "ready" : "weak"}">${qScore.earned}/${qScore.total} (${qScore.scorePercent}%)</span>
+        `;
+        itemBtn.addEventListener("click", () => {
+          state.mockTrack = "All";
+          selectMockQuestion(qScore.id);
+        });
+        els.mockQuestionBreakdownList.appendChild(itemBtn);
+      });
+    }
+  }
+
+  function renderMockStudio() {
+    if (!els.mockStudioPanel) return;
+    const isStar = state.mockSubtab !== "simulator";
+    els.mockTabStarBtn?.classList.toggle("active", isStar);
+    els.mockTabSimBtn?.classList.toggle("active", !isStar);
+    els.starStudioSection?.classList.toggle("hidden", !isStar);
+    els.mockSimulatorSection?.classList.toggle("hidden", isStar);
+    if (isStar) {
+      renderStarStudio();
+    } else {
+      renderMockSimulator();
+    }
+  }
+
+  function filteredArchitectScenarios() {
+    if (state.architectCategory === "All") return architectScenarios;
+    return architectScenarios.filter((item) => item.category === state.architectCategory);
+  }
+
+  function currentArchitectScenario() {
+    const list = filteredArchitectScenarios();
+    return list.find((item) => item.id === state.architectScenarioId) || list[0] || architectScenarios[0] || null;
+  }
+
+  function selectArchitectScenario(scenarioId) {
+    state.architectScenarioId = scenarioId;
+    state.architectSelectedChoiceId = "";
+    state.architectSelectedGuardrails = [];
+    state.architectSubmitted = false;
+    state.architectEvaluation = null;
+    render();
+  }
+
+  function selectArchitectChoice(choiceId) {
+    state.architectSelectedChoiceId = choiceId;
+    if (state.architectSubmitted) {
+      const scenario = currentArchitectScenario();
+      state.architectEvaluation = window.evaluateArchitectureScenario(
+        scenario,
+        state.architectSelectedChoiceId,
+        state.architectSelectedGuardrails
+      );
+    }
+    renderArchitect();
+  }
+
+  function toggleArchitectGuardrail(guardrailId) {
+    const idx = state.architectSelectedGuardrails.indexOf(guardrailId);
+    if (idx >= 0) {
+      state.architectSelectedGuardrails.splice(idx, 1);
+    } else {
+      state.architectSelectedGuardrails.push(guardrailId);
+    }
+    if (state.architectSubmitted) {
+      const scenario = currentArchitectScenario();
+      state.architectEvaluation = window.evaluateArchitectureScenario(
+        scenario,
+        state.architectSelectedChoiceId,
+        state.architectSelectedGuardrails
+      );
+    }
+    renderArchitect();
+  }
+
+  function submitArchitectReview() {
+    const scenario = currentArchitectScenario();
+    if (!scenario || typeof window.evaluateArchitectureScenario !== "function") return;
+    const evaluation = window.evaluateArchitectureScenario(
+      scenario,
+      state.architectSelectedChoiceId,
+      state.architectSelectedGuardrails
+    );
+    state.architectSubmitted = true;
+    state.architectEvaluation = evaluation;
+    const prevRecord = state.architectProgress[scenario.id] || {};
+    state.architectProgress[scenario.id] = {
+      passed: Boolean(prevRecord.passed || evaluation.passed),
+      bestScore: Math.max(prevRecord.bestScore || 0, evaluation.scorePercent)
+    };
+    saveArchitectProgress();
+    renderArchitect();
+  }
+
+  function revealArchitectSolution() {
+    const scenario = currentArchitectScenario();
+    if (!scenario) return;
+    const optimal = (scenario.choices || []).find((c) => c.verdict === "optimal") || scenario.choices?.[0];
+    state.architectSelectedChoiceId = optimal ? optimal.id : "";
+    state.architectSelectedGuardrails = (scenario.guardrails || [])
+      .filter((gr) => gr.isRequired)
+      .map((gr) => gr.id);
+    submitArchitectReview();
+  }
+
+  function resetCurrentArchitectScenario() {
+    state.architectSelectedChoiceId = "";
+    state.architectSelectedGuardrails = [];
+    state.architectSubmitted = false;
+    state.architectEvaluation = null;
+    renderArchitect();
+  }
+
+  function advanceArchitectScenario() {
+    const list = filteredArchitectScenarios();
+    if (!list.length) return;
+    const current = currentArchitectScenario();
+    const idx = list.findIndex((item) => item.id === current?.id);
+    const next = list[(idx + 1) % list.length];
+    if (next) {
+      selectArchitectScenario(next.id);
+    }
+  }
+
+  function renderArchitect() {
+    if (!els.architectPanel || !architectScenarios.length) return;
+    const scenario = currentArchitectScenario();
+    if (!scenario) return;
+    if (state.architectScenarioId !== scenario.id) {
+      state.architectScenarioId = scenario.id;
+    }
+
+    const totalPassed = architectScenarios.filter((s) => state.architectProgress[s.id]?.passed).length;
+    if (els.architectSolvedCount) {
+      els.architectSolvedCount.textContent = `${totalPassed} / ${architectScenarios.length}`;
+    }
+
+    // Category filter buttons
+    const categories = ["All", ...Array.from(new Set(architectScenarios.map((s) => s.category)))];
+    els.architectCategoryBar.innerHTML = "";
+    categories.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `codelab-cat-btn ${state.architectCategory === cat ? "active" : ""}`;
+      const count = cat === "All"
+        ? architectScenarios.length
+        : architectScenarios.filter((s) => s.category === cat).length;
+      btn.textContent = `${cat} (${count})`;
+      btn.addEventListener("click", () => {
+        state.architectCategory = cat;
+        const firstInCat = filteredArchitectScenarios()[0];
+        if (firstInCat) {
+          selectArchitectScenario(firstInCat.id);
+        } else {
+          renderArchitect();
+        }
+      });
+      els.architectCategoryBar.appendChild(btn);
+    });
+
+    // Scenario rail
+    const visibleScenarios = filteredArchitectScenarios();
+    els.architectScenarioRail.innerHTML = "";
+    visibleScenarios.forEach((item, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      const record = state.architectProgress[item.id];
+      const isPassed = Boolean(record?.passed);
+      chip.className = `codelab-challenge-chip ${item.id === scenario.id ? "active" : ""}`;
+      chip.innerHTML = `
+        <div class="codelab-chip-top">
+          <span>#${idx + 1} • ${escapeHtml(item.category)}</span>
+          <span class="codelab-chip-status ${isPassed ? "passed" : ""}">${
+            isPassed ? `Mastered (${record.bestScore}%)` : record?.bestScore ? `Best ${record.bestScore}%` : "Unsolved"
+          }</span>
+        </div>
+        <strong>${escapeHtml(item.title)}</strong>
+      `;
+      chip.addEventListener("click", () => selectArchitectScenario(item.id));
+      els.architectScenarioRail.appendChild(chip);
+    });
+
+    // Scenario Brief & Constraints
+    els.architectCategoryBadge.textContent = scenario.category;
+    els.architectDifficultyBadge.textContent = scenario.difficulty;
+    els.architectTitle.textContent = scenario.title;
+    els.architectPrompt.innerHTML = formatRichText(scenario.prompt);
+
+    els.architectConstraintsList.innerHTML = "";
+    (scenario.constraints || []).forEach((cText) => {
+      const pill = document.createElement("span");
+      pill.className = "architect-constraint-pill";
+      pill.innerHTML = formatRichText(cText);
+      els.architectConstraintsList.appendChild(pill);
+    });
+
+    const evalResult = state.architectSubmitted ? state.architectEvaluation : null;
+
+    // Step 1: Primary Architecture Choices
+    els.architectChoicesList.innerHTML = "";
+    (scenario.choices || []).forEach((choice) => {
+      const isSelected = state.architectSelectedChoiceId === choice.id;
+      const verdictClass = evalResult ? `verdict-${choice.verdict}` : "";
+      const card = document.createElement("label");
+      card.className = `architect-choice-card ${isSelected ? "selected" : ""} ${verdictClass}`.trim();
+      card.dataset.choiceId = choice.id;
+
+      let verdictHtml = "";
+      if (evalResult) {
+        const icon = choice.verdict === "optimal" ? "✓" : choice.verdict === "acceptable" ? "⚠" : "✗";
+        verdictHtml = `
+          <div class="architect-choice-verdict">${icon} ${escapeHtml(choice.verdictLabel)}</div>
+          <p class="architect-choice-rationale">${formatRichText(choice.rationale)}</p>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="architect-choice-top">
+          <input type="radio" name="architectChoice" class="architect-radio" ${isSelected ? "checked" : ""}>
+          <div class="architect-choice-title">${formatRichText(choice.title)}</div>
+        </div>
+        ${verdictHtml}
+      `;
+      const radio = card.querySelector("input");
+      radio.addEventListener("change", () => selectArchitectChoice(choice.id));
+      els.architectChoicesList.appendChild(card);
+    });
+
+    // Step 2: Guardrails Checklist
+    els.architectSelectedGrCount.textContent = `${state.architectSelectedGuardrails.length} selected`;
+    els.architectGuardrailsList.innerHTML = "";
+    const selectedGrSet = new Set(state.architectSelectedGuardrails);
+    const grEvalMap = new Map((evalResult?.guardrailResults || []).map((r) => [r.id, r]));
+
+    (scenario.guardrails || []).forEach((gr) => {
+      const isChecked = selectedGrSet.has(gr.id);
+      const grEval = grEvalMap.get(gr.id);
+      const statusClass = grEval ? `status-${grEval.status}` : "";
+      const card = document.createElement("label");
+      card.className = `defect-option-card ${isChecked ? "selected" : ""} ${statusClass}`.trim();
+      card.dataset.guardrailId = gr.id;
+
+      let verdictHtml = "";
+      if (grEval) {
+        const verdictLabels = {
+          hit: "✓ Valid Architectural Guardrail",
+          missed: "✗ Missed Required Guardrail",
+          "trap-triggered": "⚠ Interview Myth Triggered (False Assumption)",
+          "correct-skip": "✓ Interview Myth Avoided"
+        };
+        verdictHtml = `
+          <div class="defect-option-verdict">${verdictLabels[grEval.status] || ""}</div>
+          <p class="defect-option-explanation">${formatRichText(gr.explanation)}</p>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="defect-option-top">
+          <input type="checkbox" class="defect-checkbox" ${isChecked ? "checked" : ""}>
+          <div class="defect-option-body">${formatRichText(gr.label)}</div>
+        </div>
+        ${verdictHtml}
+      `;
+      const checkbox = card.querySelector("input");
+      checkbox.addEventListener("change", () => toggleArchitectGuardrail(gr.id));
+      els.architectGuardrailsList.appendChild(card);
+    });
+
+    // Evaluation Feedback & Decision Matrix Table
+    if (state.architectSubmitted && evalResult) {
+      els.architectFeedbackPanel.classList.remove("hidden");
+      els.architectScoreBadge.textContent = `${evalResult.scorePercent}%`;
+      els.architectScoreBadge.className = `codelab-score-badge ${
+        evalResult.passed ? "passed" : "needs-work"
+      }`;
+      els.architectScoreVerdict.textContent = evalResult.passed
+        ? "Senior Architecture Defense Approved"
+        : "Architecture Trade-Off Gaps";
+      els.architectScoreTitle.textContent = evalResult.passed
+        ? `Scenario Mastered (${evalResult.scorePercent}%)`
+        : `Architecture Score: ${evalResult.scorePercent}%`;
+      els.architectScoreDetail.textContent = evalResult.selectedChoice
+        ? `Your Pattern: ${evalResult.selectedChoice.verdictLabel} • Optimal Pattern: ${evalResult.optimalChoice.title}`
+        : `Select a primary architecture pattern in Step 1. Optimal Pattern: ${evalResult.optimalChoice.title}`;
+
+      const matrix = scenario.decisionMatrix || { headers: [], rows: [] };
+      const theadHtml = `<thead><tr>${(matrix.headers || [])
+        .map((h) => `<th>${escapeHtml(h)}</th>`)
+        .join("")}</tr></thead>`;
+      const tbodyHtml = `<tbody>${(matrix.rows || [])
+        .map(
+          (row) =>
+            `<tr>${row.map((cell) => `<td>${formatRichText(cell)}</td>`).join("")}</tr>`
+        )
+        .join("")}</tbody>`;
+      els.architectMatrixTable.innerHTML = `${theadHtml}${tbodyHtml}`;
+      els.architectCurveball.innerHTML = formatRichText(scenario.curveball || "");
+    } else {
+      els.architectFeedbackPanel.classList.add("hidden");
+    }
+  }
+
+  function filteredCodeLabChallenges() {
+    if (state.codeLabCategory === "All") return codeLabChallenges;
+    return codeLabChallenges.filter((item) => item.category === state.codeLabCategory);
+  }
+
+  function currentCodeLabChallenge() {
+    const list = filteredCodeLabChallenges();
+    return list.find((item) => item.id === state.codeLabChallengeId) || list[0] || codeLabChallenges[0] || null;
+  }
+
+  function selectCodeLabChallenge(challengeId) {
+    state.codeLabChallengeId = challengeId;
+    state.codeLabFlaggedLines = [];
+    state.codeLabSelectedOptions = [];
+    state.codeLabSubmitted = false;
+    state.codeLabEvaluation = null;
+    render();
+  }
+
+  function toggleCodeLabLine(lineNumber) {
+    const idx = state.codeLabFlaggedLines.indexOf(lineNumber);
+    if (idx >= 0) {
+      state.codeLabFlaggedLines.splice(idx, 1);
+    } else {
+      state.codeLabFlaggedLines.push(lineNumber);
+      state.codeLabFlaggedLines.sort((a, b) => a - b);
+    }
+    if (state.codeLabSubmitted) {
+      const challenge = currentCodeLabChallenge();
+      state.codeLabEvaluation = window.evaluateCodeReview(
+        challenge,
+        state.codeLabFlaggedLines,
+        state.codeLabSelectedOptions
+      );
+    }
+    renderCodeLab();
+  }
+
+  function toggleCodeLabOption(optionId) {
+    const idx = state.codeLabSelectedOptions.indexOf(optionId);
+    if (idx >= 0) {
+      state.codeLabSelectedOptions.splice(idx, 1);
+    } else {
+      state.codeLabSelectedOptions.push(optionId);
+    }
+    if (state.codeLabSubmitted) {
+      const challenge = currentCodeLabChallenge();
+      state.codeLabEvaluation = window.evaluateCodeReview(
+        challenge,
+        state.codeLabFlaggedLines,
+        state.codeLabSelectedOptions
+      );
+    }
+    renderCodeLab();
+  }
+
+  function submitCodeLabReview() {
+    const challenge = currentCodeLabChallenge();
+    if (!challenge || typeof window.evaluateCodeReview !== "function") return;
+    const evaluation = window.evaluateCodeReview(
+      challenge,
+      state.codeLabFlaggedLines,
+      state.codeLabSelectedOptions
+    );
+    state.codeLabSubmitted = true;
+    state.codeLabEvaluation = evaluation;
+    const prevRecord = state.codeLabProgress[challenge.id] || {};
+    state.codeLabProgress[challenge.id] = {
+      passed: Boolean(prevRecord.passed || evaluation.passed),
+      bestScore: Math.max(prevRecord.bestScore || 0, evaluation.scorePercent)
+    };
+    saveCodeLabProgress();
+    renderCodeLab();
+  }
+
+  function revealCodeLabSolution() {
+    const challenge = currentCodeLabChallenge();
+    if (!challenge) return;
+    state.codeLabFlaggedLines = [...(challenge.defectiveLines || [])];
+    state.codeLabSelectedOptions = (challenge.options || [])
+      .filter((opt) => opt.isDefect)
+      .map((opt) => opt.id);
+    submitCodeLabReview();
+  }
+
+  function resetCurrentCodeLabChallenge() {
+    state.codeLabFlaggedLines = [];
+    state.codeLabSelectedOptions = [];
+    state.codeLabSubmitted = false;
+    state.codeLabEvaluation = null;
+    renderCodeLab();
+  }
+
+  function advanceCodeLabChallenge() {
+    const list = filteredCodeLabChallenges();
+    if (!list.length) return;
+    const current = currentCodeLabChallenge();
+    const idx = list.findIndex((item) => item.id === current?.id);
+    const next = list[(idx + 1) % list.length];
+    if (next) {
+      selectCodeLabChallenge(next.id);
+    }
+  }
+
+  function renderCodeLab() {
+    if (!els.codeLabPanel || !codeLabChallenges.length) return;
+    const challenge = currentCodeLabChallenge();
+    if (!challenge) return;
+    if (state.codeLabChallengeId !== challenge.id) {
+      state.codeLabChallengeId = challenge.id;
+    }
+
+    const totalPassed = codeLabChallenges.filter((c) => state.codeLabProgress[c.id]?.passed).length;
+    if (els.codeLabSolvedCount) {
+      els.codeLabSolvedCount.textContent = `${totalPassed} / ${codeLabChallenges.length}`;
+    }
+
+    // Render Category Bar
+    const categories = ["All", ...Array.from(new Set(codeLabChallenges.map((c) => c.category)))];
+    els.codeLabCategoryBar.innerHTML = "";
+    categories.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `codelab-cat-btn ${state.codeLabCategory === cat ? "active" : ""}`;
+      const count = cat === "All"
+        ? codeLabChallenges.length
+        : codeLabChallenges.filter((c) => c.category === cat).length;
+      btn.textContent = `${cat} (${count})`;
+      btn.addEventListener("click", () => {
+        state.codeLabCategory = cat;
+        const firstInCat = filteredCodeLabChallenges()[0];
+        if (firstInCat) {
+          selectCodeLabChallenge(firstInCat.id);
+        } else {
+          renderCodeLab();
+        }
+      });
+      els.codeLabCategoryBar.appendChild(btn);
+    });
+
+    // Render Challenge Selector Rail
+    const visibleChallenges = filteredCodeLabChallenges();
+    els.codeLabChallengeRail.innerHTML = "";
+    visibleChallenges.forEach((item, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      const record = state.codeLabProgress[item.id];
+      const isPassed = Boolean(record?.passed);
+      chip.className = `codelab-challenge-chip ${item.id === challenge.id ? "active" : ""}`;
+      chip.innerHTML = `
+        <div class="codelab-chip-top">
+          <span>#${idx + 1} • ${escapeHtml(item.category)}</span>
+          <span class="codelab-chip-status ${isPassed ? "passed" : ""}">${
+            isPassed ? `Passed (${record.bestScore}%)` : record?.bestScore ? `Best ${record.bestScore}%` : "Unsolved"
+          }</span>
+        </div>
+        <strong>${escapeHtml(item.title)}</strong>
+      `;
+      chip.addEventListener("click", () => selectCodeLabChallenge(item.id));
+      els.codeLabChallengeRail.appendChild(chip);
+    });
+
+    // Render Challenge Header & Brief
+    els.codeLabCategoryBadge.textContent = challenge.category;
+    els.codeLabDifficultyBadge.textContent = challenge.difficulty;
+    els.codeLabTitle.textContent = challenge.title;
+    els.codeLabScenario.textContent = challenge.scenario;
+    els.codeLabInstructions.textContent = challenge.instructions;
+    els.codeLabFileName.textContent = challenge.fileName;
+    els.codeLabLanguageTag.textContent = challenge.language;
+
+    const flaggedCount = state.codeLabFlaggedLines.length;
+    els.codeLabFlaggedSummary.textContent =
+      flaggedCount === 1 ? "1 line flagged" : `${flaggedCount} lines flagged`;
+
+    // Render Interactive Line-Numbered Code Viewer
+    const evalResult = state.codeLabSubmitted ? state.codeLabEvaluation : null;
+    const hitSet = new Set(evalResult?.lineHits || []);
+    const missSet = new Set(evalResult?.lineMisses || []);
+    const fpSet = new Set(evalResult?.lineFalsePositives || []);
+    const flaggedSet = new Set(state.codeLabFlaggedLines);
+
+    els.codeLabCodeViewer.innerHTML = "";
+    (challenge.buggyCode || []).forEach((lineText, idx) => {
+      const lineNumber = idx + 1;
+      const lineBtn = document.createElement("button");
+      lineBtn.type = "button";
+      lineBtn.dataset.line = String(lineNumber);
+      const isFlagged = flaggedSet.has(lineNumber);
+      let statusClass = isFlagged ? "flagged" : "";
+      let markerSymbol = isFlagged ? "⚑" : "·";
+      if (evalResult) {
+        if (hitSet.has(lineNumber)) {
+          statusClass = "defect-hit";
+          markerSymbol = "✓";
+        } else if (missSet.has(lineNumber)) {
+          statusClass = "defect-missed";
+          markerSymbol = "!";
+        } else if (fpSet.has(lineNumber)) {
+          statusClass = "false-positive";
+          markerSymbol = "×";
+        }
+      }
+      lineBtn.className = `code-line ${statusClass}`.trim();
+      lineBtn.setAttribute("aria-pressed", String(isFlagged));
+      lineBtn.innerHTML = `
+        <span class="code-line-num">${lineNumber}</span>
+        <span class="code-line-marker">${markerSymbol}</span>
+        <span class="code-line-text">${escapeHtml(lineText || " ")}</span>
+      `;
+      lineBtn.addEventListener("click", () => toggleCodeLabLine(lineNumber));
+      els.codeLabCodeViewer.appendChild(lineBtn);
+    });
+
+    // Render Defect Checklist Options
+    els.codeLabSelectedOptsCount.textContent = `${state.codeLabSelectedOptions.length} selected`;
+    els.codeLabOptionsList.innerHTML = "";
+    const selectedOptSet = new Set(state.codeLabSelectedOptions);
+    const optionEvalMap = new Map(
+      (evalResult?.optionResults || []).map((res) => [res.id, res])
+    );
+
+    (challenge.options || []).forEach((opt) => {
+      const card = document.createElement("label");
+      const isChecked = selectedOptSet.has(opt.id);
+      const optEval = optionEvalMap.get(opt.id);
+      const statusClass = optEval ? `status-${optEval.status}` : "";
+      card.className = `defect-option-card ${isChecked ? "selected" : ""} ${statusClass}`.trim();
+      card.dataset.optionId = opt.id;
+
+      let verdictHtml = "";
+      if (optEval) {
+        const verdictLabels = {
+          hit: `✓ Real Defect Caught (${escapeHtml(opt.lineRef)})`,
+          missed: `✗ Missed Real Defect (${escapeHtml(opt.lineRef)})`,
+          "trap-triggered": "⚠ Interviewer Trap Triggered (This is NOT a bug)",
+          "correct-skip": "✓ Distractor Trap Avoided"
+        };
+        verdictHtml = `
+          <div class="defect-option-verdict">${verdictLabels[optEval.status] || ""}</div>
+          <p class="defect-option-explanation">${formatRichText(opt.explanation)}</p>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="defect-option-top">
+          <input type="checkbox" class="defect-checkbox" ${isChecked ? "checked" : ""}>
+          <div class="defect-option-body">${formatRichText(opt.label)}</div>
+        </div>
+        ${verdictHtml}
+      `;
+      const checkbox = card.querySelector("input");
+      checkbox.addEventListener("change", () => toggleCodeLabOption(opt.id));
+      els.codeLabOptionsList.appendChild(card);
+    });
+
+    // Render Evaluation Feedback Panel
+    if (state.codeLabSubmitted && evalResult) {
+      els.codeLabFeedbackPanel.classList.remove("hidden");
+      els.codeLabScoreBadge.textContent = `${evalResult.scorePercent}%`;
+      els.codeLabScoreBadge.className = `codelab-score-badge ${
+        evalResult.passed ? "passed" : "needs-work"
+      }`;
+      els.codeLabScoreVerdict.textContent = evalResult.passed
+        ? "Senior Bar Cleared"
+        : "Production Defects Remaining";
+      els.codeLabScoreTitle.textContent = evalResult.passed
+        ? `Code Review Passed (${evalResult.scorePercent}%)`
+        : `Code Review Score: ${evalResult.scorePercent}%`;
+      els.codeLabScoreDetail.textContent = `Defective lines caught: ${evalResult.lineHits.length} of ${
+        challenge.defectiveLines.length
+      } • Missed lines highlighted in red (!), caught lines in green (✓).`;
+      els.codeLabRefactoredCode.textContent = (challenge.refactoredCode || []).join("\n");
+      els.codeLabInterviewerProbe.innerHTML = formatRichText(challenge.interviewerProbe || "");
+    } else {
+      els.codeLabFeedbackPanel.classList.add("hidden");
+    }
   }
 
   function updateMobileControls() {
@@ -1614,6 +2890,10 @@
       state.timerRunning = false;
       stopTimer();
     }
+    if (state.mode !== "mock") {
+      stopStarPitchTimer();
+      stopMockCountdownTimer();
+    }
     const first = filteredAssets()[0] || assets[0];
     if (first) state.currentId = first.id;
     render();
@@ -1813,6 +3093,112 @@
 
   els.planSprint15Btn?.addEventListener("click", () => switchPlanType("sprint15"));
   els.planPlan60Btn?.addEventListener("click", () => switchPlanType("plan60"));
+
+  els.submitCodeReviewBtn?.addEventListener("click", () => submitCodeLabReview());
+  els.revealCodeReviewBtn?.addEventListener("click", () => revealCodeLabSolution());
+  els.resetCodeReviewBtn?.addEventListener("click", () => resetCurrentCodeLabChallenge());
+  els.nextCodeChallengeBtn?.addEventListener("click", () => advanceCodeLabChallenge());
+  els.codeLabClearFlagsBtn?.addEventListener("click", () => {
+    state.codeLabFlaggedLines = [];
+    renderCodeLab();
+  });
+  els.resetCodeLabProgressBtn?.addEventListener("click", () => {
+    state.codeLabProgress = {};
+    saveCodeLabProgress();
+    resetCurrentCodeLabChallenge();
+  });
+  els.codeLabOpenRelatedBtn?.addEventListener("click", () => {
+    const challenge = currentCodeLabChallenge();
+    if (!challenge?.relatedAssetId) return;
+    const match = assets.find((a) => a.id === challenge.relatedAssetId);
+    if (match) {
+      state.topic = "All";
+      state.query = "";
+      state.currentId = match.id;
+      state.mode = "browse";
+      render();
+    }
+  });
+
+  els.submitArchitectBtn?.addEventListener("click", () => submitArchitectReview());
+  els.revealArchitectBtn?.addEventListener("click", () => revealArchitectSolution());
+  els.resetArchitectBtn?.addEventListener("click", () => resetCurrentArchitectScenario());
+  els.nextArchitectBtn?.addEventListener("click", () => advanceArchitectScenario());
+  els.resetArchitectProgressBtn?.addEventListener("click", () => {
+    state.architectProgress = {};
+    saveArchitectProgress();
+    resetCurrentArchitectScenario();
+  });
+  els.architectOpenRelatedBtn?.addEventListener("click", () => {
+    const scenario = currentArchitectScenario();
+    if (!scenario?.relatedAssetId) return;
+    const match = assets.find((a) => a.id === scenario.relatedAssetId);
+    if (match) {
+      state.topic = "All";
+      state.query = "";
+      state.currentId = match.id;
+      state.mode = "browse";
+      render();
+    }
+  });
+
+  els.mockTabStarBtn?.addEventListener("click", () => {
+    state.mockSubtab = "star";
+    stopMockCountdownTimer();
+    renderMockStudio();
+  });
+  els.mockTabSimBtn?.addEventListener("click", () => {
+    state.mockSubtab = "simulator";
+    stopStarPitchTimer();
+    renderMockStudio();
+  });
+  els.starOpenRelatedBtn?.addEventListener("click", () => {
+    const story = currentStarStory();
+    if (!story?.relatedAssetId) return;
+    const match = assets.find((a) => a.id === story.relatedAssetId);
+    if (match) {
+      stopStarPitchTimer();
+      state.topic = "All";
+      state.query = "";
+      state.currentId = match.id;
+      state.mode = "browse";
+      render();
+    }
+  });
+  els.starPitchTimerBtn?.addEventListener("click", () => toggleStarPitchTimer());
+  [els.starInputSituation, els.starInputTask, els.starInputAction, els.starInputResult].forEach((inputEl) => {
+    inputEl?.addEventListener("input", () => {
+      syncStarInputsToState();
+    });
+  });
+  els.gradeStarPitchBtn?.addEventListener("click", () => gradeCurrentStarPitch());
+  els.loadTemplateToStarBtn?.addEventListener("click", () => resetCurrentStarPitchToBlueprint());
+
+  els.mockTimerToggleBtn?.addEventListener("click", () => toggleMockCountdownTimer());
+  els.mockTimerResetBtn?.addEventListener("click", () => resetMockCountdownTimer());
+  els.mockAnswerScratchpad?.addEventListener("input", () => {
+    const q = currentMockQuestion();
+    if (!q) return;
+    state.mockScratchpadByQ[q.id] = els.mockAnswerScratchpad.value;
+  });
+  els.mockRevealRubricBtn?.addEventListener("click", () => {
+    const q = currentMockQuestion();
+    if (!q) return;
+    state.mockRevealedByQ[q.id] = true;
+    renderMockSimulator();
+  });
+  els.mockPrevQuestionBtn?.addEventListener("click", () => moveMockQuestion(-1));
+  els.mockNextQuestionBtn?.addEventListener("click", () => moveMockQuestion(1));
+  els.mockCheckAllRubricBtn?.addEventListener("click", () => checkAllCurrentMockRubricPoints());
+  els.mockSyncWeakToReviseBtn?.addEventListener("click", () => syncWeakMockTopicsToReviseQueue());
+  els.mockResetSessionBtn?.addEventListener("click", () => {
+    state.mockCheckedRubricsByQ = {};
+    state.mockRevealedByQ = {};
+    state.mockScratchpadByQ = {};
+    saveMockRubricProgress();
+    resetMockCountdownTimer();
+    renderMockSimulator();
+  });
 
   els.prevPlanBtn.addEventListener("click", () => setPlanIndex(state.planIndex - 1));
   els.nextPlanBtn.addEventListener("click", () => setPlanIndex(state.planIndex + 1));
@@ -2181,7 +3567,7 @@
       closeTour();
       return;
     }
-    if (event.target.matches("input")) return;
+    if (event.target.matches("input, textarea")) return;
     if (event.key === "ArrowRight") move(1);
     if (event.key === "ArrowLeft") move(-1);
     if (event.key.toLowerCase() === "r") toggleProgress("reviewed");

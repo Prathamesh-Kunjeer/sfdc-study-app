@@ -1131,6 +1131,6 @@ window.STUDY_TOPICS = [
   "Triggers"
 ];
 window.STUDY_MANIFEST_META = {
-  "generatedAt": "12/7/2026, 11:18:55 AM",
+  "generatedAt": "12/7/2026, 1:13:27 PM",
   "total": 93
 };

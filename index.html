@@ -88,6 +88,9 @@
             <button class="mode-btn" data-mode="sprint">Sprint</button>
             <button class="mode-btn" data-mode="plan">Plan</button>
             <button class="mode-btn" data-mode="cheatsheet">Cheat</button>
+            <button class="mode-btn" data-mode="codelab">Code Lab</button>
+            <button class="mode-btn" data-mode="architect">Architect</button>
+            <button class="mode-btn" data-mode="mock">Mock &amp; STAR</button>
             <button id="tourBtn" class="tour-btn" type="button" aria-label="Open mode tour">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm-.1 3.2c1.7 0 3 .9 3 2.4 0 1-.5 1.6-1.4 2.2-.7.5-.9.8-.9 1.5v.4h-1.9v-.5c0-1.1.4-1.7 1.3-2.4.7-.5 1-.8 1-1.3 0-.5-.4-.8-1.1-.8-.8 0-1.2.4-1.3 1.2l-1.9-.3c.2-1.4 1.4-2.4 3.2-2.4Zm-1.3 7.5h2.1v2h-2.1v-2Z"/></svg>
               <span>Tour</span>
@@ -172,7 +175,15 @@
             <div class="stage-toolbar">
               <div class="asset-meta">
                 <span id="assetTopic">Topic</span>
-                <span id="assetPosition">0 / 0</span>
+                <div class="toolbar-nav-group" role="group" aria-label="Sheet navigation">
+                  <button id="prevBtn" class="viewer-nav-btn viewer-nav-prev" title="Previous item" aria-label="Previous item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5.5 9 12l6.5 6.5-1.4 1.4L6.2 12l7.9-7.9 1.4 1.4Z"/></svg>
+                  </button>
+                  <span id="assetPosition">0 / 0</span>
+                  <button id="nextBtn" class="viewer-nav-btn viewer-nav-next" title="Next item" aria-label="Next item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 18.5 6.5-6.5-6.5-6.5 1.4-1.4 7.9 7.9-7.9 7.9-1.4-1.4Z"/></svg>
+                  </button>
+                </div>
               </div>
               <div class="tool-buttons">
                 <button id="fitSheetBtn" class="text-btn active">Full sheet</button>
@@ -199,12 +210,6 @@
               </button>
               <img id="assetImage" alt="">
               <iframe id="assetPdf" title="PDF preview"></iframe>
-              <button id="prevBtn" class="viewer-nav-btn viewer-nav-prev" title="Previous item" aria-label="Previous item">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5.5 9 12l6.5 6.5-1.4 1.4L6.2 12l7.9-7.9 1.4 1.4Z"/></svg>
-              </button>
-              <button id="nextBtn" class="viewer-nav-btn viewer-nav-next" title="Next item" aria-label="Next item">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 18.5 6.5-6.5-6.5-6.5 1.4-1.4 7.9 7.9-7.9 7.9-1.4-1.4Z"/></svg>
-              </button>
               <div class="watermark-layer" aria-hidden="true">
                 <span>Ultimate Revision</span>
                 <span>Ultimate Revision</span>
@@ -262,6 +267,376 @@
             <p id="cheatSheetSummary">0 prompts</p>
           </div>
           <div id="cheatSheetGrid" class="cheatsheet-grid"></div>
+        </section>
+
+        <section id="codeLabPanel" class="codelab-panel hidden" aria-label="Interactive Code Review and Debug Lab">
+          <div class="codelab-header">
+            <div>
+              <p class="eyebrow">4–5 YoE Technical Round Simulator</p>
+              <h2>Code Review &amp; Debug Lab</h2>
+              <p class="codelab-subtitle">Flag defective lines in the editor, spot the real production bugs (avoiding interviewer distractor traps), and compare against refactored senior code.</p>
+            </div>
+            <div class="codelab-stats">
+              <div class="codelab-stat-pill">
+                <strong id="codeLabSolvedCount">0 / 8</strong>
+                <span>Challenges Passed</span>
+              </div>
+              <button id="resetCodeLabProgressBtn" class="text-btn" type="button">Reset lab stats</button>
+            </div>
+          </div>
+
+          <div id="codeLabCategoryBar" class="codelab-category-bar" role="tablist" aria-label="Filter code challenges by domain"></div>
+          <div id="codeLabChallengeRail" class="codelab-challenge-rail" role="list" aria-label="Code review challenges"></div>
+
+          <div class="codelab-workbench">
+            <div class="codelab-editor-col">
+              <div class="codelab-brief-card">
+                <div class="codelab-brief-top">
+                  <span id="codeLabCategoryBadge" class="codelab-badge">Triggers</span>
+                  <span id="codeLabDifficultyBadge" class="codelab-difficulty">4-5 YoE Core</span>
+                  <button id="codeLabOpenRelatedBtn" class="text-btn codelab-related-btn" type="button">Open visual diagram</button>
+                </div>
+                <h3 id="codeLabTitle">Challenge Title</h3>
+                <p id="codeLabScenario" class="codelab-scenario"></p>
+                <p id="codeLabInstructions" class="codelab-instructions"></p>
+              </div>
+
+              <div class="code-editor-card">
+                <div class="code-editor-topbar">
+                  <div class="code-file-tab">
+                    <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <strong id="codeLabFileName">Handler.cls</strong>
+                    <span id="codeLabLanguageTag" class="code-lang-tag">Apex</span>
+                  </div>
+                  <div class="code-flag-counter">
+                    <span id="codeLabFlaggedSummary">0 lines flagged</span>
+                    <button id="codeLabClearFlagsBtn" class="text-btn" type="button">Clear lines</button>
+                  </div>
+                </div>
+                <div id="codeLabCodeViewer" class="code-viewer" role="group" aria-label="Interactive code lines - click buggy lines to flag them"></div>
+              </div>
+            </div>
+
+            <div class="codelab-review-col">
+              <div class="codelab-checklist-card">
+                <div class="codelab-checklist-head">
+                  <div>
+                    <p class="eyebrow">Step 2 • Root-Cause Diagnosis</p>
+                    <h4>Select All Real Production Defects</h4>
+                  </div>
+                  <span id="codeLabSelectedOptsCount" class="codelab-opt-count">0 selected</span>
+                </div>
+                <p class="codelab-checklist-hint">Watch out: some options are plausible interviewer distractor traps that are actually valid Salesforce behavior.</p>
+                <div id="codeLabOptionsList" class="codelab-options-list"></div>
+
+                <div class="codelab-action-bar">
+                  <button id="submitCodeReviewBtn" class="primary-btn" type="button">Submit Code Review</button>
+                  <button id="revealCodeReviewBtn" class="secondary-btn" type="button">Reveal Solution</button>
+                  <button id="resetCodeReviewBtn" class="text-btn" type="button">Retry Challenge</button>
+                  <button id="nextCodeChallengeBtn" class="text-btn" type="button">Next Challenge →</button>
+                </div>
+              </div>
+
+              <div id="codeLabFeedbackPanel" class="codelab-feedback-card hidden" aria-live="polite">
+                <div class="codelab-score-banner">
+                  <div>
+                    <p id="codeLabScoreVerdict" class="eyebrow">Code Review Verdict</p>
+                    <h4 id="codeLabScoreTitle">Score: 100%</h4>
+                    <p id="codeLabScoreDetail"></p>
+                  </div>
+                  <div id="codeLabScoreBadge" class="codelab-score-badge">100%</div>
+                </div>
+
+                <div class="codelab-refactored-wrap">
+                  <div class="code-editor-topbar refactored-topbar">
+                    <strong>Refactored Senior Production Code</strong>
+                    <span class="code-lang-tag">Bulkified &amp; Secure</span>
+                  </div>
+                  <pre id="codeLabRefactoredCode" class="codelab-refactored-pre"></pre>
+                </div>
+
+                <div class="codelab-probe-box">
+                  <p class="eyebrow">Senior Interviewer Follow-Up Probe</p>
+                  <p id="codeLabInterviewerProbe"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="architectPanel" class="architect-panel hidden" aria-label="Scenario Architect and Decision Matrix Mode">
+          <div class="codelab-header">
+            <div>
+              <p class="eyebrow">4–5 YoE System Design &amp; Trade-Off Simulator</p>
+              <h2>Scenario Architect &amp; Decision Matrix</h2>
+              <p class="codelab-subtitle">Analyze enterprise Salesforce constraints, choose the optimal architecture pattern, defend your trade-offs with platform guardrails, and review the comparison decision matrix.</p>
+            </div>
+            <div class="codelab-stats">
+              <div class="codelab-stat-pill">
+                <strong id="architectSolvedCount">0 / 8</strong>
+                <span>Scenarios Mastered</span>
+              </div>
+              <button id="resetArchitectProgressBtn" class="text-btn" type="button">Reset architect stats</button>
+            </div>
+          </div>
+
+          <div id="architectCategoryBar" class="codelab-category-bar" role="tablist" aria-label="Filter architecture scenarios by domain"></div>
+          <div id="architectScenarioRail" class="codelab-challenge-rail" role="list" aria-label="Architecture scenarios"></div>
+
+          <div class="architect-workbench">
+            <div class="architect-left-col">
+              <div class="codelab-brief-card">
+                <div class="codelab-brief-top">
+                  <span id="architectCategoryBadge" class="codelab-badge">Automation Architecture</span>
+                  <span id="architectDifficultyBadge" class="codelab-difficulty">4-5 YoE Core</span>
+                  <button id="architectOpenRelatedBtn" class="text-btn codelab-related-btn" type="button">Open visual diagram</button>
+                </div>
+                <h3 id="architectTitle">Scenario Title</h3>
+                <p id="architectPrompt" class="codelab-scenario"></p>
+                <div class="architect-constraints-wrap">
+                  <p class="eyebrow">Hard Enterprise Constraints</p>
+                  <div id="architectConstraintsList" class="architect-constraints-list"></div>
+                </div>
+              </div>
+
+              <div class="codelab-checklist-card">
+                <div class="codelab-checklist-head">
+                  <div>
+                    <p class="eyebrow">Step 1 • Primary Pattern Selection</p>
+                    <h4>Choose the Optimal Salesforce Architecture</h4>
+                  </div>
+                </div>
+                <p class="codelab-checklist-hint">Only one option satisfies all production constraints without hitting governor limits, security holes, or maintenance anti-patterns.</p>
+                <div id="architectChoicesList" class="architect-choices-list" role="radiogroup" aria-label="Architecture options"></div>
+              </div>
+            </div>
+
+            <div class="architect-right-col">
+              <div class="codelab-checklist-card">
+                <div class="codelab-checklist-head">
+                  <div>
+                    <p class="eyebrow">Step 2 • Architectural Guardrails &amp; Defense</p>
+                    <h4>Select All Valid Trade-Off Justifications</h4>
+                  </div>
+                  <span id="architectSelectedGrCount" class="codelab-opt-count">0 selected</span>
+                </div>
+                <p class="codelab-checklist-hint">Check all true platform guardrails that back up your design (and avoid common Salesforce interview myths).</p>
+                <div id="architectGuardrailsList" class="codelab-options-list"></div>
+
+                <div class="codelab-action-bar">
+                  <button id="submitArchitectBtn" class="primary-btn" type="button">Submit Architecture Defense</button>
+                  <button id="revealArchitectBtn" class="secondary-btn" type="button">Reveal Blueprint</button>
+                  <button id="resetArchitectBtn" class="text-btn" type="button">Retry Scenario</button>
+                  <button id="nextArchitectBtn" class="text-btn" type="button">Next Scenario →</button>
+                </div>
+              </div>
+
+              <div id="architectFeedbackPanel" class="codelab-feedback-card hidden" aria-live="polite">
+                <div class="codelab-score-banner">
+                  <div>
+                    <p id="architectScoreVerdict" class="eyebrow">Architecture Review Verdict</p>
+                    <h4 id="architectScoreTitle">Score: 100%</h4>
+                    <p id="architectScoreDetail"></p>
+                  </div>
+                  <div id="architectScoreBadge" class="codelab-score-badge">100%</div>
+                </div>
+
+                <div class="architect-matrix-card">
+                  <div class="architect-matrix-head">
+                    <p class="eyebrow">Quick-Scan Comparison</p>
+                    <h4>Senior Decision Matrix</h4>
+                  </div>
+                  <div class="architect-matrix-scroll">
+                    <table id="architectMatrixTable" class="architect-matrix-table"></table>
+                  </div>
+                </div>
+
+                <div class="codelab-probe-box">
+                  <p class="eyebrow">Senior Interviewer Curveball</p>
+                  <p id="architectCurveball"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="mockStudioPanel" class="mock-studio-panel hidden" aria-label="Project Deliverable STAR Story Studio and Mock Interview Simulator">
+          <div class="codelab-header">
+            <div>
+              <p class="eyebrow">4–5 YoE Project Defense &amp; Timed Technical Panel</p>
+              <h2>STAR Story Studio &amp; Mock Simulator</h2>
+              <p class="codelab-subtitle">Craft and grade your 90-second STAR project deliverable pitches, or run a timed 4–5 YoE technical mock interview with live rubric scoring and weak-topic Revise queue sync.</p>
+            </div>
+            <div class="mock-subtab-bar" role="tablist" aria-label="Mock Studio workspace">
+              <button id="mockTabStarBtn" class="mock-subtab-btn active" type="button" data-subtab="star">Project STAR Studio</button>
+              <button id="mockTabSimBtn" class="mock-subtab-btn" type="button" data-subtab="simulator">Timed Mock Interview</button>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 1: PROJECT DELIVERABLE STAR STORY STUDIO -->
+          <div id="starStudioSection" class="star-studio-section">
+            <div id="starStoryRail" class="codelab-challenge-rail" role="list" aria-label="Project deliverable STAR templates"></div>
+
+            <div class="architect-workbench">
+              <div class="architect-left-col">
+                <div class="codelab-brief-card">
+                  <div class="codelab-brief-top">
+                    <span id="starDomainBadge" class="codelab-badge">Flows &amp; Approvals</span>
+                    <span id="starRoleBadge" class="codelab-difficulty">Lead Salesforce Developer (4–5 YoE)</span>
+                    <button id="starOpenRelatedBtn" class="text-btn codelab-related-btn" type="button">Open deliverable diagram</button>
+                  </div>
+                  <h3 id="starStoryTitle">Deliverable Title</h3>
+                  <div class="star-elevator-box">
+                    <p class="eyebrow">30-Second Elevator Hook</p>
+                    <p id="starElevatorHook"></p>
+                  </div>
+
+                  <div class="star-blueprint-grid">
+                    <div class="star-blueprint-card">
+                      <strong>S • Situation &amp; Enterprise Scale</strong>
+                      <p id="starBlueprintSituation"></p>
+                    </div>
+                    <div class="star-blueprint-card">
+                      <strong>T • Task &amp; Hard Constraints</strong>
+                      <p id="starBlueprintTask"></p>
+                    </div>
+                    <div class="star-blueprint-card">
+                      <strong>A • Architectural Action &amp; Trade-Offs</strong>
+                      <p id="starBlueprintAction"></p>
+                    </div>
+                    <div class="star-blueprint-card">
+                      <strong>R • Quantified Production Result</strong>
+                      <p id="starBlueprintResult"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="codelab-brief-card">
+                  <p class="eyebrow">Interviewer Cross-Examination</p>
+                  <h4>Follow-Up Grill Questions on This Deliverable</h4>
+                  <div id="starGrillList" class="star-grill-list"></div>
+                </div>
+              </div>
+
+              <div class="architect-right-col">
+                <div class="codelab-checklist-card">
+                  <div class="codelab-checklist-head">
+                    <div>
+                      <p class="eyebrow">Interactive STAR Pitch Builder &amp; Rehearsal</p>
+                      <h4>Customize &amp; Grade Your Personal Pitch</h4>
+                    </div>
+                    <div class="star-timer-pill">
+                      <span id="starPitchTimerDisplay">01:30</span>
+                      <button id="starPitchTimerBtn" class="text-btn" type="button">Start 90s Timer</button>
+                    </div>
+                  </div>
+                  <p class="codelab-checklist-hint">Edit the fields below to rehearse your own project numbers or load the curated 4–5 YoE template. Your custom pitch saves automatically.</p>
+
+                  <div class="star-form-grid">
+                    <label class="star-field">
+                      <span>Situation &amp; Org Volume</span>
+                      <textarea id="starInputSituation" rows="2" placeholder="Describe the org, object volume, and production bottleneck..."></textarea>
+                    </label>
+                    <label class="star-field">
+                      <span>Task &amp; SLA / Governance Requirement</span>
+                      <textarea id="starInputTask" rows="2" placeholder="What technical goal and constraints did you own?"></textarea>
+                    </label>
+                    <label class="star-field">
+                      <span>Architectural Action (Why Apex/Flow/IP + Bulkification &amp; Guardrails)</span>
+                      <textarea id="starInputAction" rows="4" placeholder="Detail Map collections, Before vs After context, Queueable/Finalizer, WITH USER_MODE..."></textarea>
+                    </label>
+                    <label class="star-field">
+                      <span>Quantified Result (Metrics, Latency Drop, 0 LimitExceptions)</span>
+                      <textarea id="starInputResult" rows="2" placeholder="e.g., Cut cycle time by 68%, 0 governor exceptions across 2,000-record batches..."></textarea>
+                    </label>
+                  </div>
+
+                  <div class="codelab-action-bar">
+                    <button id="gradeStarPitchBtn" class="primary-btn" type="button">Grade Senior Pitch</button>
+                    <button id="loadTemplateToStarBtn" class="secondary-btn" type="button">Reset to Curated Blueprint</button>
+                  </div>
+
+                  <div id="starEvaluationBox" class="star-eval-box">
+                    <div class="star-eval-head">
+                      <strong id="starScoreLabel">Pitch Readiness: 100%</strong>
+                      <span id="starSpeakMeta" class="codelab-opt-count">~75 sec speaking time</span>
+                    </div>
+                    <div id="starRubricChecks" class="star-rubric-checks"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 2: TIMED 4-5 YoE MOCK INTERVIEW SIMULATOR -->
+          <div id="mockSimulatorSection" class="mock-simulator-section hidden">
+            <div id="mockTrackBar" class="codelab-category-bar" role="tablist" aria-label="Filter mock interview questions by track"></div>
+
+            <div class="architect-workbench">
+              <div class="architect-left-col">
+                <div class="codelab-brief-card">
+                  <div class="codelab-brief-top">
+                    <span id="mockQuestionTrackBadge" class="codelab-badge">Apex &amp; Triggers</span>
+                    <span id="mockQuestionProgressBadge" class="codelab-difficulty">Question 1 of 8</span>
+                    <div class="star-timer-pill mock-live-timer">
+                      <span id="mockCountdownDisplay">02:00</span>
+                      <button id="mockTimerToggleBtn" class="text-btn" type="button">Start Timer</button>
+                      <button id="mockTimerResetBtn" class="text-btn" type="button">Reset</button>
+                    </div>
+                  </div>
+
+                  <h3 id="mockQuestionPrompt" class="mock-question-heading">Question Prompt</h3>
+
+                  <label class="star-field">
+                    <span>Candidate Answer Scratchpad (Type key talking points or speak aloud before revealing rubric)</span>
+                    <textarea id="mockAnswerScratchpad" rows="5" placeholder="Jot down your key sequence, governor limits, and trade-offs under time pressure..."></textarea>
+                  </label>
+
+                  <div class="codelab-action-bar">
+                    <button id="mockRevealRubricBtn" class="primary-btn" type="button">Reveal Interviewer Rubric &amp; Model Answer</button>
+                    <button id="mockPrevQuestionBtn" class="text-btn" type="button">← Previous</button>
+                    <button id="mockNextQuestionBtn" class="secondary-btn" type="button">Next Question →</button>
+                  </div>
+                </div>
+
+                <div id="mockRubricCard" class="codelab-checklist-card hidden">
+                  <div class="codelab-checklist-head">
+                    <div>
+                      <p class="eyebrow">Self-Grade Against 4–5 YoE Hiring Bar</p>
+                      <h4>Check Every Technical Point You Articulated</h4>
+                    </div>
+                    <button id="mockCheckAllRubricBtn" class="text-btn" type="button">Check all 4 points</button>
+                  </div>
+                  <div id="mockRubricList" class="codelab-options-list"></div>
+
+                  <div class="codelab-probe-box mock-model-answer-box">
+                    <p class="eyebrow">Crisp Senior Model Answer</p>
+                    <p id="mockModelAnswerText"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="architect-right-col">
+                <div class="codelab-feedback-card">
+                  <div class="codelab-score-banner">
+                    <div>
+                      <p id="mockSessionVerdict" class="eyebrow">Live Mock Round Readiness</p>
+                      <h4 id="mockSessionScoreTitle">Overall Score: 0%</h4>
+                      <p id="mockSessionScoreDetail">Check rubric points on each question to calculate your 4–5 YoE hire signal.</p>
+                    </div>
+                    <div id="mockSessionScoreBadge" class="codelab-score-badge">0%</div>
+                  </div>
+
+                  <div id="mockQuestionBreakdownList" class="mock-breakdown-list"></div>
+
+                  <div class="codelab-action-bar">
+                    <button id="mockSyncWeakToReviseBtn" class="secondary-btn" type="button">Flag Weak Topics in Revise Queue</button>
+                    <button id="mockResetSessionBtn" class="text-btn" type="button">Reset Mock Session</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="queueSection">
@@ -352,6 +727,9 @@
 
     <script src="data.js"></script>
     <script src="interview-points.js"></script>
+    <script src="code-lab.js"></script>
+    <script src="scenario-architect.js"></script>
+    <script src="mock-studio.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
