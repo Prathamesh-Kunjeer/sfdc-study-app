@@ -1866,7 +1866,7 @@ html[data-theme="dark"] .cheatsheet-item code {
   }
 }
 
-@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+@media (max-width: 940px), (hover: none) and (pointer: coarse) {
   body {
     background:
       radial-gradient(circle at 100% 0%, rgba(0, 161, 224, 0.14), transparent 30%),

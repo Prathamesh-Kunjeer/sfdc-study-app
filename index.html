@@ -13,7 +13,7 @@
     <meta property="og:description" content="A local-first study app for Salesforce interview prep infographics, flashcards, and PDFs.">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261207-v42">
   </head>
   <body>
     <div id="appShell" class="app-shell">
@@ -79,7 +79,7 @@
             <span id="offlineStatus" class="offline-status">Online</span>
           </div>
 
-          <button id="mobileModeToggle" class="mobile-mode-toggle" type="button" aria-expanded="false" aria-controls="modeTabs">
+          <button id="mobileModeToggle" class="mobile-mode-toggle" type="button" aria-expanded="false" aria-controls="modeTabs" hidden>
             <span>Mode</span>
             <strong>Browse</strong>
           </button>
@@ -210,14 +210,7 @@
               </button>
               <img id="assetImage" alt="">
               <iframe id="assetPdf" title="PDF preview"></iframe>
-              <div class="watermark-layer" aria-hidden="true">
-                <span>Ultimate Revision</span>
-                <span>Ultimate Revision</span>
-                <span>Ultimate Revision</span>
-                <span>Ultimate Revision</span>
-                <span>Ultimate Revision</span>
-                <span>Ultimate Revision</span>
-              </div>
+              <div class="watermark-layer" aria-hidden="true" hidden></div>
             </div>
             <div id="emptyStage" class="empty-stage hidden" role="status" aria-live="polite">
               <div>
@@ -706,14 +699,7 @@
       <div id="fullscreenViewer" class="fullscreen-viewer">
         <img id="fullscreenImage" alt="">
         <iframe id="fullscreenPdf" title="Fullscreen PDF preview"></iframe>
-        <div class="watermark-layer" aria-hidden="true">
-          <span>Ultimate Revision</span>
-          <span>Ultimate Revision</span>
-          <span>Ultimate Revision</span>
-          <span>Ultimate Revision</span>
-          <span>Ultimate Revision</span>
-          <span>Ultimate Revision</span>
-        </div>
+        <div class="watermark-layer" aria-hidden="true" hidden></div>
       </div>
       <div class="fullscreen-nav">
         <button id="fullscreenPrevBtn" class="icon-btn" aria-label="Previous item">
@@ -725,11 +711,11 @@
       </div>
     </div>
 
-    <script src="data.js"></script>
-    <script src="interview-points.js"></script>
-    <script src="code-lab.js"></script>
-    <script src="scenario-architect.js"></script>
-    <script src="mock-studio.js"></script>
-    <script src="app.js"></script>
+    <script src="data.js?v=20261207-v42"></script>
+    <script src="interview-points.js?v=20261207-v42"></script>
+    <script src="code-lab.js?v=20261207-v42"></script>
+    <script src="scenario-architect.js?v=20261207-v42"></script>
+    <script src="mock-studio.js?v=20261207-v42"></script>
+    <script src="app.js?v=20261207-v42"></script>
   </body>
 </html>

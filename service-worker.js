@@ -1,14 +1,14 @@
-const CACHE_NAME = "sfdc-sprint-v40";
+const CACHE_NAME = "sfdc-sprint-v42";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./data.js",
-  "./interview-points.js",
-  "./code-lab.js",
-  "./scenario-architect.js",
-  "./mock-studio.js",
-  "./app.js",
+  "./styles.css?v=20261207-v42",
+  "./data.js?v=20261207-v42",
+  "./interview-points.js?v=20261207-v42",
+  "./code-lab.js?v=20261207-v42",
+  "./scenario-architect.js?v=20261207-v42",
+  "./mock-studio.js?v=20261207-v42",
+  "./app.js?v=20261207-v42",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png"

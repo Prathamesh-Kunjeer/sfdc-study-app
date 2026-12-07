@@ -241,7 +241,7 @@
   let lastCatalogRefresh = 0;
   let catalogRefreshInFlight = null;
   let revealObserver = null;
-  const mobileQuery = window.matchMedia("(max-width: 900px), (hover: none) and (pointer: coarse)");
+  const mobileQuery = window.matchMedia("(max-width: 940px), (hover: none) and (pointer: coarse)");
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
 
@@ -1627,8 +1627,18 @@
 
     window.addEventListener("load", () => {
       updateOfflineStatus("caching");
-      navigator.serviceWorker.register("./service-worker.js")
+      if ("caches" in window) {
+        caches.keys().then((keys) => {
+          keys.forEach((key) => {
+            if (key !== "sfdc-sprint-v42") {
+              caches.delete(key);
+            }
+          });
+        }).catch(() => {});
+      }
+      navigator.serviceWorker.register("./service-worker.js?v=20261207-v42", { updateViaCache: "none" })
         .then((registration) => {
+          registration.update().catch(() => {});
           const worker = registration.active || registration.waiting || registration.installing;
           if (worker) worker.postMessage({ type: "CACHE_STUDY_ASSETS" });
         })
