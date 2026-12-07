@@ -8,8 +8,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/ApprovalProcess.png",
     "fileName": "ApprovalProcess.png",
     "size": 1717135,
-    "modifiedMs": 1777607596000,
-    "version": "1717135-1777607596000"
+    "modifiedMs": 1796642085641,
+    "version": "1717135-1796642085641"
   },
   {
     "id": "content-sfdc-interview-prep-admin-assign-vs-esc-rules-png",
@@ -20,8 +20,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/Assign_VS_ESC_Rules.png",
     "fileName": "Assign_VS_ESC_Rules.png",
     "size": 1740814,
-    "modifiedMs": 1777607920000,
-    "version": "1740814-1777607920000"
+    "modifiedMs": 1796642086251,
+    "version": "1740814-1796642086251"
   },
   {
     "id": "content-sfdc-interview-prep-admin-audit-trail-vs-field-tracking-png",
@@ -32,8 +32,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/Audit Trail vs Field Tracking.png",
     "fileName": "Audit Trail vs Field Tracking.png",
     "size": 1612316,
-    "modifiedMs": 1777609726000,
-    "version": "1612316-1777609726000"
+    "modifiedMs": 1796642090155,
+    "version": "1612316-1796642090155"
   },
   {
     "id": "content-sfdc-interview-prep-admin-experience-cloud-concepts-png",
@@ -44,8 +44,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/Experience Cloud Concepts.png",
     "fileName": "Experience Cloud Concepts.png",
     "size": 1598012,
-    "modifiedMs": 1777608874000,
-    "version": "1598012-1777608874000"
+    "modifiedMs": 1796642080858,
+    "version": "1598012-1796642080858"
   },
   {
     "id": "content-sfdc-interview-prep-admin-masterdetail-and-lookup-png",
@@ -56,8 +56,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/MasterDetail and LookUp.png",
     "fileName": "MasterDetail and LookUp.png",
     "size": 1728366,
-    "modifiedMs": 1778677101156,
-    "version": "1728366-1778677101156"
+    "modifiedMs": 1796642081087,
+    "version": "1728366-1796642081087"
   },
   {
     "id": "content-sfdc-interview-prep-admin-order-of-execution-png",
@@ -68,8 +68,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/Order of Execution.png",
     "fileName": "Order of Execution.png",
     "size": 1766406,
-    "modifiedMs": 1778388007765,
-    "version": "1766406-1778388007765"
+    "modifiedMs": 1796642100238,
+    "version": "1766406-1796642100238"
   },
   {
     "id": "content-sfdc-interview-prep-admin-owd-png",
@@ -80,8 +80,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/OWD.png",
     "fileName": "OWD.png",
     "size": 1810795,
-    "modifiedMs": 1778597042899,
-    "version": "1810795-1778597042899"
+    "modifiedMs": 1796642096365,
+    "version": "1810795-1796642096365"
   },
   {
     "id": "content-sfdc-interview-prep-admin-profile-vs-permissionset-jpg",
@@ -92,8 +92,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/Profile_VS_PermissionSet.jpg",
     "fileName": "Profile_VS_PermissionSet.jpg",
     "size": 144614,
-    "modifiedMs": 1777011910000,
-    "version": "144614-1777011910000"
+    "modifiedMs": 1796642080874,
+    "version": "144614-1796642080874"
   },
   {
     "id": "content-sfdc-interview-prep-admin-record-types-vs-page-layout-png",
@@ -104,8 +104,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/Record Types vs Page Layout.png",
     "fileName": "Record Types vs Page Layout.png",
     "size": 1623569,
-    "modifiedMs": 1777609942000,
-    "version": "1623569-1777609942000"
+    "modifiedMs": 1796642081076,
+    "version": "1623569-1796642081076"
   },
   {
     "id": "content-sfdc-interview-prep-admin-sales-cloud-admin-concepts-png",
@@ -116,8 +116,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/Sales Cloud Admin Concepts.png",
     "fileName": "Sales Cloud Admin Concepts.png",
     "size": 1551668,
-    "modifiedMs": 1777608486000,
-    "version": "1551668-1777608486000"
+    "modifiedMs": 1796642085638,
+    "version": "1551668-1796642085638"
   },
   {
     "id": "content-sfdc-interview-prep-admin-service-cloud-admin-concepts-png",
@@ -128,8 +128,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/Service Cloud Admin Concepts.png",
     "fileName": "Service Cloud Admin Concepts.png",
     "size": 1541548,
-    "modifiedMs": 1777608310000,
-    "version": "1541548-1777608310000"
+    "modifiedMs": 1796642094880,
+    "version": "1541548-1796642094880"
   },
   {
     "id": "content-sfdc-interview-prep-admin-sfdc-security-model-png",
@@ -140,8 +140,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Admin/SFDC_Security_Model.png",
     "fileName": "SFDC_Security_Model.png",
     "size": 1099912,
-    "modifiedMs": 1776412994000,
-    "version": "1099912-1776412994000"
+    "modifiedMs": 1796642090153,
+    "version": "1099912-1796642090153"
   },
   {
     "id": "content-sfdc-interview-prep-agentforce-agents-jpg",
@@ -152,8 +152,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agentforce/Agents.jpg",
     "fileName": "Agents.jpg",
     "size": 222338,
-    "modifiedMs": 1777601910000,
-    "version": "222338-1777601910000"
+    "modifiedMs": 1796642085641,
+    "version": "222338-1796642085641"
   },
   {
     "id": "content-sfdc-interview-prep-agentforce-einstein-trust-layer-png",
@@ -164,8 +164,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agentforce/Einstein_Trust_Layer.png",
     "fileName": "Einstein_Trust_Layer.png",
     "size": 6490455,
-    "modifiedMs": 1776400674000,
-    "version": "6490455-1776400674000"
+    "modifiedMs": 1796642085916,
+    "version": "6490455-1796642085916"
   },
   {
     "id": "content-sfdc-interview-prep-agentforce-grounding-technique-png",
@@ -176,8 +176,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agentforce/Grounding_Technique.png",
     "fileName": "Grounding_Technique.png",
     "size": 5805237,
-    "modifiedMs": 1776401060000,
-    "version": "5805237-1776401060000"
+    "modifiedMs": 1796642080869,
+    "version": "5805237-1796642080869"
   },
   {
     "id": "content-sfdc-interview-prep-agentforce-types-of-agent-png",
@@ -188,8 +188,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agentforce/Types_Of_Agent.png",
     "fileName": "Types_Of_Agent.png",
     "size": 6242596,
-    "modifiedMs": 1776401418000,
-    "version": "6242596-1776401418000"
+    "modifiedMs": 1796642080607,
+    "version": "6242596-1796642080607"
   },
   {
     "id": "content-sfdc-interview-prep-agile-methodology-agile-artifacts-png",
@@ -200,8 +200,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agile Methodology/Agile Artifacts.png",
     "fileName": "Agile Artifacts.png",
     "size": 6970676,
-    "modifiedMs": 1776332560000,
-    "version": "6970676-1776332560000"
+    "modifiedMs": 1796642096388,
+    "version": "6970676-1796642096388"
   },
   {
     "id": "content-sfdc-interview-prep-agile-methodology-agile-ceremonies-png",
@@ -212,8 +212,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agile Methodology/Agile Ceremonies.png",
     "fileName": "Agile Ceremonies.png",
     "size": 7231550,
-    "modifiedMs": 1776333040000,
-    "version": "7231550-1776333040000"
+    "modifiedMs": 1796642086268,
+    "version": "7231550-1796642086268"
   },
   {
     "id": "content-sfdc-interview-prep-agile-methodology-agile-roles-png",
@@ -224,8 +224,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agile Methodology/Agile Roles.png",
     "fileName": "Agile Roles.png",
     "size": 7073971,
-    "modifiedMs": 1776332188000,
-    "version": "7073971-1776332188000"
+    "modifiedMs": 1796642080856,
+    "version": "7073971-1796642080856"
   },
   {
     "id": "content-sfdc-interview-prep-agile-methodology-agile-context-png",
@@ -236,8 +236,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agile Methodology/Agile_Context.png",
     "fileName": "Agile_Context.png",
     "size": 7262929,
-    "modifiedMs": 1776333872000,
-    "version": "7262929-1776333872000"
+    "modifiedMs": 1796642094897,
+    "version": "7262929-1796642094897"
   },
   {
     "id": "content-sfdc-interview-prep-agile-methodology-agile-lifecycle-png",
@@ -248,8 +248,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agile Methodology/Agile_Lifecycle.png",
     "fileName": "Agile_Lifecycle.png",
     "size": 6852674,
-    "modifiedMs": 1776331964000,
-    "version": "6852674-1776331964000"
+    "modifiedMs": 1796642080962,
+    "version": "6852674-1796642080962"
   },
   {
     "id": "content-sfdc-interview-prep-agile-methodology-agile-metrics-png",
@@ -260,8 +260,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agile Methodology/Agile_Metrics.png",
     "fileName": "Agile_Metrics.png",
     "size": 7150914,
-    "modifiedMs": 1776333762000,
-    "version": "7150914-1776333762000"
+    "modifiedMs": 1796642091258,
+    "version": "7150914-1796642091258"
   },
   {
     "id": "content-sfdc-interview-prep-agile-methodology-agile-overview-png",
@@ -272,8 +272,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agile Methodology/Agile_Overview.png",
     "fileName": "Agile_Overview.png",
     "size": 929915,
-    "modifiedMs": 1776331248000,
-    "version": "929915-1776331248000"
+    "modifiedMs": 1796642096353,
+    "version": "929915-1796642096353"
   },
   {
     "id": "content-sfdc-interview-prep-agile-methodology-basics-png",
@@ -284,8 +284,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agile Methodology/Basics.png",
     "fileName": "Basics.png",
     "size": 6754889,
-    "modifiedMs": 1776331730000,
-    "version": "6754889-1776331730000"
+    "modifiedMs": 1796642085654,
+    "version": "6754889-1796642085654"
   },
   {
     "id": "content-sfdc-interview-prep-agile-overview-pdf",
@@ -296,8 +296,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Agile_Overview.pdf",
     "fileName": "Agile_Overview.pdf",
     "size": 1710364,
-    "modifiedMs": 1776343840000,
-    "version": "1710364-1776343840000"
+    "modifiedMs": 1796642085897,
+    "version": "1710364-1796642085897"
   },
   {
     "id": "content-sfdc-interview-prep-apex-apex-cheatsheet-jpg",
@@ -308,8 +308,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/APEX_Cheatsheet.jpg",
     "fileName": "APEX_Cheatsheet.jpg",
     "size": 331035,
-    "modifiedMs": 1777601960000,
-    "version": "331035-1777601960000"
+    "modifiedMs": 1796642081310,
+    "version": "331035-1796642081310"
   },
   {
     "id": "content-sfdc-interview-prep-apex-async-apex-master-comparison-png",
@@ -320,8 +320,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/Async_Apex_Master_Comparison.png",
     "fileName": "Async_Apex_Master_Comparison.png",
     "size": 1529462,
-    "modifiedMs": 1776487476000,
-    "version": "1529462-1776487476000"
+    "modifiedMs": 1796642100240,
+    "version": "1529462-1796642100240"
   },
   {
     "id": "content-sfdc-interview-prep-apex-async-callable-matrix-png",
@@ -332,8 +332,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/Async_Callable_Matrix.png",
     "fileName": "Async_Callable_Matrix.png",
     "size": 6045952,
-    "modifiedMs": 1776354012000,
-    "version": "6045952-1776354012000"
+    "modifiedMs": 1796642086197,
+    "version": "6045952-1796642086197"
   },
   {
     "id": "content-sfdc-interview-prep-apex-batch-apex-png",
@@ -344,8 +344,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/Batch Apex.png",
     "fileName": "Batch Apex.png",
     "size": 1418635,
-    "modifiedMs": 1776487066000,
-    "version": "1418635-1776487066000"
+    "modifiedMs": 1796642096069,
+    "version": "1418635-1796642096069"
   },
   {
     "id": "content-sfdc-interview-prep-apex-batch-apex-testing-png",
@@ -356,8 +356,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/batch_apex_testing.png",
     "fileName": "batch_apex_testing.png",
     "size": 1076252,
-    "modifiedMs": 1776181464000,
-    "version": "1076252-1776181464000"
+    "modifiedMs": 1796642096067,
+    "version": "1076252-1796642096067"
   },
   {
     "id": "content-sfdc-interview-prep-apex-callingapexfromflow-png",
@@ -368,8 +368,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/CallingApexFromFlow.png",
     "fileName": "CallingApexFromFlow.png",
     "size": 6758864,
-    "modifiedMs": 1776179040000,
-    "version": "6758864-1776179040000"
+    "modifiedMs": 1796642090772,
+    "version": "6758864-1796642090772"
   },
   {
     "id": "content-sfdc-interview-prep-apex-dynamic-soql-png",
@@ -380,8 +380,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/Dynamic SOQL.png",
     "fileName": "Dynamic SOQL.png",
     "size": 1524610,
-    "modifiedMs": 1777262906000,
-    "version": "1524610-1777262906000"
+    "modifiedMs": 1796642090755,
+    "version": "1524610-1796642090755"
   },
   {
     "id": "content-sfdc-interview-prep-apex-future-methods-png",
@@ -392,8 +392,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/Future_Methods.png",
     "fileName": "Future_Methods.png",
     "size": 1395026,
-    "modifiedMs": 1776485348000,
-    "version": "1395026-1776485348000"
+    "modifiedMs": 1796642081317,
+    "version": "1395026-1796642081317"
   },
   {
     "id": "content-sfdc-interview-prep-apex-futurevsqueueablevsbatchapex-png",
@@ -404,8 +404,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/futureVSqueueableVSbatchApex.png",
     "fileName": "futureVSqueueableVSbatchApex.png",
     "size": 6237497,
-    "modifiedMs": 1776178232000,
-    "version": "6237497-1776178232000"
+    "modifiedMs": 1796642091238,
+    "version": "6237497-1796642091238"
   },
   {
     "id": "content-sfdc-interview-prep-apex-governor-limits-png",
@@ -416,8 +416,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/Governor_Limits.png",
     "fileName": "Governor_Limits.png",
     "size": 6039336,
-    "modifiedMs": 1776405844000,
-    "version": "6039336-1776405844000"
+    "modifiedMs": 1796642096383,
+    "version": "6039336-1796642096383"
   },
   {
     "id": "content-sfdc-interview-prep-apex-ols-fls-in-apex-png",
@@ -428,8 +428,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/OLS_FLS_in_APEX.png",
     "fileName": "OLS_FLS_in_APEX.png",
     "size": 1357896,
-    "modifiedMs": 1776408190000,
-    "version": "1357896-1776408190000"
+    "modifiedMs": 1796642100235,
+    "version": "1357896-1796642100235"
   },
   {
     "id": "content-sfdc-interview-prep-apex-queueable-apex-png",
@@ -440,8 +440,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/Queueable_Apex.png",
     "fileName": "Queueable_Apex.png",
     "size": 1568273,
-    "modifiedMs": 1776485894000,
-    "version": "1568273-1776485894000"
+    "modifiedMs": 1796642081328,
+    "version": "1568273-1796642081328"
   },
   {
     "id": "content-sfdc-interview-prep-apex-sharing-records-via-apex-png",
@@ -452,8 +452,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/Sharing_records_via_APEX.png",
     "fileName": "Sharing_records_via_APEX.png",
     "size": 1349796,
-    "modifiedMs": 1776407730000,
-    "version": "1349796-1776407730000"
+    "modifiedMs": 1796642081056,
+    "version": "1349796-1796642081056"
   },
   {
     "id": "content-sfdc-interview-prep-apex-test-startvstest-execute-png",
@@ -464,8 +464,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Apex/test.startVStest.execute.png",
     "fileName": "test.startVStest.execute.png",
     "size": 1127294,
-    "modifiedMs": 1776181084000,
-    "version": "1127294-1776181084000"
+    "modifiedMs": 1796642096074,
+    "version": "1127294-1796642096074"
   },
   {
     "id": "content-sfdc-interview-prep-flows-autolaunchedvsplatformeventtriggeredflow-png",
@@ -476,8 +476,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Flows/AutolaunchedVSPlatformEventTriggeredFlow.png",
     "fileName": "AutolaunchedVSPlatformEventTriggeredFlow.png",
     "size": 1561542,
-    "modifiedMs": 1777604700000,
-    "version": "1561542-1777604700000"
+    "modifiedMs": 1796642081316,
+    "version": "1561542-1796642081316"
   },
   {
     "id": "content-sfdc-interview-prep-flows-flow-elements-jpg",
@@ -488,8 +488,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Flows/Flow_Elements.jpg",
     "fileName": "Flow_Elements.jpg",
     "size": 268238,
-    "modifiedMs": 1777601866000,
-    "version": "268238-1777601866000"
+    "modifiedMs": 1796642094875,
+    "version": "268238-1796642094875"
   },
   {
     "id": "content-sfdc-interview-prep-flows-flows-cheatsheet-jpg",
@@ -500,8 +500,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Flows/Flows_Cheatsheet.jpg",
     "fileName": "Flows_Cheatsheet.jpg",
     "size": 325649,
-    "modifiedMs": 1777601814000,
-    "version": "325649-1777601814000"
+    "modifiedMs": 1796642100234,
+    "version": "325649-1796642100234"
   },
   {
     "id": "content-sfdc-interview-prep-flows-flows-vs-triggers-png",
@@ -512,8 +512,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Flows/Flows_Vs_ Triggers.png",
     "fileName": "Flows_Vs_ Triggers.png",
     "size": 1536762,
-    "modifiedMs": 1777605240000,
-    "version": "1536762-1777605240000"
+    "modifiedMs": 1796642080579,
+    "version": "1536762-1796642080579"
   },
   {
     "id": "content-sfdc-interview-prep-flows-screenvsrecordtriggeredflow-png",
@@ -524,8 +524,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Flows/ScreenVSRecordTriggeredFlow.png",
     "fileName": "ScreenVSRecordTriggeredFlow.png",
     "size": 1553505,
-    "modifiedMs": 1777604168000,
-    "version": "1553505-1777604168000"
+    "modifiedMs": 1796642090155,
+    "version": "1553505-1796642090155"
   },
   {
     "id": "content-sfdc-interview-prep-integration-extvsnamedcredvsconnectedapp-png",
@@ -536,8 +536,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Integration/ExtVSNamedCredVSConnectedApp.png",
     "fileName": "ExtVSNamedCredVSConnectedApp.png",
     "size": 1016982,
-    "modifiedMs": 1776265172000,
-    "version": "1016982-1776265172000"
+    "modifiedMs": 1796642081075,
+    "version": "1016982-1796642081075"
   },
   {
     "id": "content-sfdc-interview-prep-integration-http-status-codes-png",
@@ -548,8 +548,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Integration/HTTP Status Codes.png",
     "fileName": "HTTP Status Codes.png",
     "size": 6329298,
-    "modifiedMs": 1778992480926,
-    "version": "6329298-1778992480926"
+    "modifiedMs": 1796642081110,
+    "version": "6329298-1796642081110"
   },
   {
     "id": "content-sfdc-interview-prep-integration-http-callout-explanation-png",
@@ -560,8 +560,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Integration/HTTP_Callout_Explanation.png",
     "fileName": "HTTP_Callout_Explanation.png",
     "size": 1031517,
-    "modifiedMs": 1776482788000,
-    "version": "1031517-1776482788000"
+    "modifiedMs": 1796642090162,
+    "version": "1031517-1796642090162"
   },
   {
     "id": "content-sfdc-interview-prep-integration-integration-decision-making-jpg",
@@ -572,8 +572,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Integration/Integration Decision Making.jpg",
     "fileName": "Integration Decision Making.jpg",
     "size": 170438,
-    "modifiedMs": 1778212782000,
-    "version": "170438-1778212782000"
+    "modifiedMs": 1796642096356,
+    "version": "170438-1796642096356"
   },
   {
     "id": "content-sfdc-interview-prep-integration-integration-inbound-vs-outbound-png",
@@ -584,8 +584,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Integration/Integration_Inbound_VS_Outbound.png",
     "fileName": "Integration_Inbound_VS_Outbound.png",
     "size": 1046528,
-    "modifiedMs": 1777006420000,
-    "version": "1046528-1777006420000"
+    "modifiedMs": 1796642086188,
+    "version": "1046528-1796642086188"
   },
   {
     "id": "content-sfdc-interview-prep-integration-integration-paterns-1-png",
@@ -596,8 +596,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Integration/Integration_Paterns_1.png",
     "fileName": "Integration_Paterns_1.png",
     "size": 1249818,
-    "modifiedMs": 1777005664000,
-    "version": "1249818-1777005664000"
+    "modifiedMs": 1796642096067,
+    "version": "1249818-1796642096067"
   },
   {
     "id": "content-sfdc-interview-prep-integration-integration-png",
@@ -608,8 +608,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Integration/Integration.png",
     "fileName": "Integration.png",
     "size": 1218907,
-    "modifiedMs": 1776260968000,
-    "version": "1218907-1776260968000"
+    "modifiedMs": 1796642100234,
+    "version": "1218907-1796642100234"
   },
   {
     "id": "content-sfdc-interview-prep-integration-integrations-patterns-2-png",
@@ -620,8 +620,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Integration/Integrations_Patterns_2.png",
     "fileName": "Integrations_Patterns_2.png",
     "size": 1070944,
-    "modifiedMs": 1777006042000,
-    "version": "1070944-1777006042000"
+    "modifiedMs": 1796642096074,
+    "version": "1070944-1796642096074"
   },
   {
     "id": "content-sfdc-interview-prep-integration-release-management-png",
@@ -632,8 +632,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Integration/Release Management.png",
     "fileName": "Release Management.png",
     "size": 987477,
-    "modifiedMs": 1776334236000,
-    "version": "987477-1776334236000"
+    "modifiedMs": 1796642096079,
+    "version": "987477-1796642096079"
   },
   {
     "id": "content-sfdc-interview-prep-integration-rest-api-integration-png",
@@ -644,8 +644,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Integration/REST_Api_Integration.png",
     "fileName": "REST_Api_Integration.png",
     "size": 6567866,
-    "modifiedMs": 1776334702000,
-    "version": "6567866-1776334702000"
+    "modifiedMs": 1796642094898,
+    "version": "6567866-1796642094898"
   },
   {
     "id": "content-sfdc-interview-prep-lwc-wirevsimplicit-png",
@@ -656,8 +656,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/LWC/@wireVSImplicit.png",
     "fileName": "@wireVSImplicit.png",
     "size": 1137684,
-    "modifiedMs": 1776180578000,
-    "version": "1137684-1776180578000"
+    "modifiedMs": 1796642096372,
+    "version": "1137684-1796642096372"
   },
   {
     "id": "content-sfdc-interview-prep-lwc-communication-lwc-png",
@@ -668,8 +668,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/LWC/Communication_LWC.png",
     "fileName": "Communication_LWC.png",
     "size": 6903472,
-    "modifiedMs": 1776351034000,
-    "version": "6903472-1776351034000"
+    "modifiedMs": 1796642080966,
+    "version": "6903472-1796642080966"
   },
   {
     "id": "content-sfdc-interview-prep-lwc-fetch-data-lwc-png",
@@ -680,8 +680,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/LWC/Fetch_Data_LWC.png",
     "fileName": "Fetch_Data_LWC.png",
     "size": 1175004,
-    "modifiedMs": 1776348762000,
-    "version": "1175004-1776348762000"
+    "modifiedMs": 1796642094877,
+    "version": "1175004-1796642094877"
   },
   {
     "id": "content-sfdc-interview-prep-lwc-lds-png",
@@ -692,8 +692,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/LWC/LDS.png",
     "fileName": "LDS.png",
     "size": 6370206,
-    "modifiedMs": 1776352488000,
-    "version": "6370206-1776352488000"
+    "modifiedMs": 1796642086212,
+    "version": "6370206-1796642086212"
   },
   {
     "id": "content-sfdc-interview-prep-lwc-lms-png",
@@ -704,8 +704,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/LWC/LMS.png",
     "fileName": "LMS.png",
     "size": 6975755,
-    "modifiedMs": 1776351258000,
-    "version": "6975755-1776351258000"
+    "modifiedMs": 1796642090176,
+    "version": "6975755-1796642090176"
   },
   {
     "id": "content-sfdc-interview-prep-lwc-lwc-cheatsheet-png",
@@ -716,8 +716,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/LWC/LWC_Cheatsheet.png",
     "fileName": "LWC_Cheatsheet.png",
     "size": 1985785,
-    "modifiedMs": 1778997814765,
-    "version": "1985785-1778997814765"
+    "modifiedMs": 1796642080873,
+    "version": "1985785-1796642080873"
   },
   {
     "id": "content-sfdc-interview-prep-lwc-lwc-lifecycle-flow-png",
@@ -728,8 +728,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/LWC/LWC_Lifecycle_Flow.png",
     "fileName": "LWC_Lifecycle_Flow.png",
     "size": 6224737,
-    "modifiedMs": 1776351980000,
-    "version": "6224737-1776351980000"
+    "modifiedMs": 1796642080970,
+    "version": "6224737-1796642080970"
   },
   {
     "id": "content-sfdc-interview-prep-lwc-lwc-lifecycle-hooks-png",
@@ -740,8 +740,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/LWC/LWC_LifeCycle_Hooks.png",
     "fileName": "LWC_LifeCycle_Hooks.png",
     "size": 5962391,
-    "modifiedMs": 1776351676000,
-    "version": "5962391-1776351676000"
+    "modifiedMs": 1796642081341,
+    "version": "5962391-1796642081341"
   },
   {
     "id": "content-sfdc-interview-prep-lwc-lwc-record-form-vs-record-edit-form-png",
@@ -752,8 +752,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/LWC/lwc_record_form_VS_record_edit_form.png",
     "fileName": "lwc_record_form_VS_record_edit_form.png",
     "size": 6782416,
-    "modifiedMs": 1776179936000,
-    "version": "6782416-1776179936000"
+    "modifiedMs": 1796642096105,
+    "version": "6782416-1796642096105"
   },
   {
     "id": "content-sfdc-interview-prep-lwc-wirevsimperativeqns-png",
@@ -764,8 +764,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/LWC/wireVSImperativeQNS.png",
     "fileName": "wireVSImperativeQNS.png",
     "size": 1593394,
-    "modifiedMs": 1777268056000,
-    "version": "1593394-1777268056000"
+    "modifiedMs": 1796642091229,
+    "version": "1593394-1796642091229"
   },
   {
     "id": "content-sfdc-interview-prep-omnistudio-1-omnistudio-architechture-png",
@@ -776,8 +776,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Omnistudio/1. Omnistudio Architechture.png",
     "fileName": "1. Omnistudio Architechture.png",
     "size": 4741696,
-    "modifiedMs": 1791698585820,
-    "version": "4741696-1791698585820"
+    "modifiedMs": 1796642090169,
+    "version": "4741696-1796642090169"
   },
   {
     "id": "content-sfdc-interview-prep-omnistudio-2-flexcards-png",
@@ -788,8 +788,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Omnistudio/2. Flexcards.png",
     "fileName": "2. Flexcards.png",
     "size": 7078118,
-    "modifiedMs": 1791699884201,
-    "version": "7078118-1791699884201"
+    "modifiedMs": 1796642085661,
+    "version": "7078118-1796642085661"
   },
   {
     "id": "content-sfdc-interview-prep-omnistudio-3-omniscipts-png",
@@ -800,8 +800,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Omnistudio/3. Omniscipts.png",
     "fileName": "3. Omniscipts.png",
     "size": 5280775,
-    "modifiedMs": 1791701411601,
-    "version": "5280775-1791701411601"
+    "modifiedMs": 1796642096376,
+    "version": "5280775-1796642096376"
   },
   {
     "id": "content-sfdc-interview-prep-omnistudio-4-data-mappers-png",
@@ -812,8 +812,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Omnistudio/4. Data Mappers.png",
     "fileName": "4. Data Mappers.png",
     "size": 5766915,
-    "modifiedMs": 1791703813472,
-    "version": "5766915-1791703813472"
+    "modifiedMs": 1796642090771,
+    "version": "5766915-1796642090771"
   },
   {
     "id": "content-sfdc-interview-prep-omnistudio-5-omnistudio-integration-procedures-png",
@@ -824,8 +824,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Omnistudio/5. Omnistudio Integration Procedures.png",
     "fileName": "5. Omnistudio Integration Procedures.png",
     "size": 5669812,
-    "modifiedMs": 1791702271504,
-    "version": "5669812-1791702271504"
+    "modifiedMs": 1796642081331,
+    "version": "5669812-1796642081331"
   },
   {
     "id": "content-sfdc-interview-prep-omnistudio-6-omnistudio-selection-matrix-png",
@@ -836,8 +836,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Omnistudio/6. Omnistudio Selection Matrix.png",
     "fileName": "6. Omnistudio Selection Matrix.png",
     "size": 5162802,
-    "modifiedMs": 1791703938714,
-    "version": "5162802-1791703938714"
+    "modifiedMs": 1796642090775,
+    "version": "5162802-1796642090775"
   },
   {
     "id": "content-sfdc-interview-prep-omnistudio-7-integration-procedures-error-handling-architechture-png",
@@ -848,8 +848,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Omnistudio/7. Integration Procedures Error Handling Architechture.png",
     "fileName": "7. Integration Procedures Error Handling Architechture.png",
     "size": 4952530,
-    "modifiedMs": 1791704737855,
-    "version": "4952530-1791704737855"
+    "modifiedMs": 1796642090163,
+    "version": "4952530-1796642090163"
   },
   {
     "id": "content-sfdc-interview-prep-omnistudio-8-integration-procedure-e2e-lifecycle-png",
@@ -860,8 +860,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Omnistudio/8. Integration Procedure E2E Lifecycle.png",
     "fileName": "8. Integration Procedure E2E Lifecycle.png",
     "size": 5556076,
-    "modifiedMs": 1791704274571,
-    "version": "5556076-1791704274571"
+    "modifiedMs": 1796642086275,
+    "version": "5556076-1796642086275"
   },
   {
     "id": "content-sfdc-interview-prep-omnistudio-9-integration-procuders-caching-mechanics-png",
@@ -872,8 +872,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Omnistudio/9. Integration Procuders Caching Mechanics.png",
     "fileName": "9. Integration Procuders Caching Mechanics.png",
     "size": 5395668,
-    "modifiedMs": 1791704880784,
-    "version": "5395668-1791704880784"
+    "modifiedMs": 1796642086195,
+    "version": "5395668-1796642086195"
   },
   {
     "id": "content-sfdc-interview-prep-oop-interface-vs-abstract-class-png",
@@ -884,8 +884,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/OOP/Interface vs Abstract Class.png",
     "fileName": "Interface vs Abstract Class.png",
     "size": 1731558,
-    "modifiedMs": 1778598161670,
-    "version": "1731558-1778598161670"
+    "modifiedMs": 1796642080949,
+    "version": "1731558-1796642080949"
   },
   {
     "id": "content-sfdc-interview-prep-oop-overloading-vs-overriding-a-method-png",
@@ -896,8 +896,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/OOP/Overloading vs Overriding a method.png",
     "fileName": "Overloading vs Overriding a method.png",
     "size": 1723264,
-    "modifiedMs": 1778599205203,
-    "version": "1723264-1778599205203"
+    "modifiedMs": 1796642096080,
+    "version": "1723264-1796642096080"
   },
   {
     "id": "content-sfdc-interview-prep-oop-wrapper-class-png",
@@ -908,8 +908,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/OOP/Wrapper Class.png",
     "fileName": "Wrapper Class.png",
     "size": 1827418,
-    "modifiedMs": 1778598878290,
-    "version": "1827418-1778598878290"
+    "modifiedMs": 1796642081082,
+    "version": "1827418-1796642081082"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-1-claim-approval-flow-png",
@@ -920,8 +920,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/1. Claim approval flow.png",
     "fileName": "1. Claim approval flow.png",
     "size": 5730475,
-    "modifiedMs": 1791706407267,
-    "version": "5730475-1791706407267"
+    "modifiedMs": 1796642100255,
+    "version": "5730475-1796642100255"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-2-policy-renewal-reminder-flow-png",
@@ -932,8 +932,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/2. Policy Renewal Reminder flow.png",
     "fileName": "2. Policy Renewal Reminder flow.png",
     "size": 5590069,
-    "modifiedMs": 1791706515916,
-    "version": "5590069-1791706515916"
+    "modifiedMs": 1796642081332,
+    "version": "5590069-1796642081332"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-3-auto-generate-claim-document-png",
@@ -944,8 +944,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/3. Auto generate claim document.png",
     "fileName": "3. Auto generate claim document.png",
     "size": 4936805,
-    "modifiedMs": 1791706618577,
-    "version": "4936805-1791706618577"
+    "modifiedMs": 1796642080879,
+    "version": "4936805-1796642080879"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-4-claim-validation-flow-png",
@@ -956,8 +956,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/4. Claim Validation Flow.png",
     "fileName": "4. Claim Validation Flow.png",
     "size": 5956012,
-    "modifiedMs": 1791706737699,
-    "version": "5956012-1791706737699"
+    "modifiedMs": 1796642085919,
+    "version": "5956012-1796642085919"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-5-auto-assign-policy-png",
@@ -968,8 +968,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/5. Auto Assign Policy.png",
     "fileName": "5. Auto Assign Policy.png",
     "size": 5867926,
-    "modifiedMs": 1791707079315,
-    "version": "5867926-1791707079315"
+    "modifiedMs": 1796642080595,
+    "version": "5867926-1796642080595"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-auto-assign-technician-trigger-code-png",
@@ -980,8 +980,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/Auto assign Technician Trigger Code.png",
     "fileName": "Auto assign Technician Trigger Code.png",
     "size": 5548275,
-    "modifiedMs": 1791708518914,
-    "version": "5548275-1791708518914"
+    "modifiedMs": 1796642096087,
+    "version": "5548275-1796642096087"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-auto-assign-technician-png",
@@ -992,8 +992,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/Auto assign Technician.png",
     "fileName": "Auto assign Technician.png",
     "size": 6439372,
-    "modifiedMs": 1791708385607,
-    "version": "6439372-1791708385607"
+    "modifiedMs": 1796642086263,
+    "version": "6439372-1796642086263"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-auto-generate-service-orders-trigger-explanation-trigger-code-png",
@@ -1004,8 +1004,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/Auto generate Service Orders Trigger Explanation Trigger Code.png",
     "fileName": "Auto generate Service Orders Trigger Explanation Trigger Code.png",
     "size": 5333694,
-    "modifiedMs": 1791707366986,
-    "version": "5333694-1791707366986"
+    "modifiedMs": 1796642100251,
+    "version": "5333694-1796642100251"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-auto-generate-service-orders-trigger-explanation-png",
@@ -1016,8 +1016,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/Auto generate Service Orders Trigger Explanation.png",
     "fileName": "Auto generate Service Orders Trigger Explanation.png",
     "size": 5349261,
-    "modifiedMs": 1791707349015,
-    "version": "5349261-1791707349015"
+    "modifiedMs": 1796642094893,
+    "version": "5349261-1796642094893"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-telstra-workflow-pdf",
@@ -1028,8 +1028,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/Telstra Workflow.pdf",
     "fileName": "Telstra Workflow.pdf",
     "size": 349834,
-    "modifiedMs": 1791709144760,
-    "version": "349834-1791709144760"
+    "modifiedMs": 1796642096350,
+    "version": "349834-1796642096350"
   },
   {
     "id": "content-sfdc-interview-prep-project-deliverable-unum-os-workflow-pdf",
@@ -1040,8 +1040,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Project Deliverable/Unum OS Workflow.pdf",
     "fileName": "Unum OS Workflow.pdf",
     "size": 324511,
-    "modifiedMs": 1791709488310,
-    "version": "324511-1791709488310"
+    "modifiedMs": 1796642090150,
+    "version": "324511-1796642090150"
   },
   {
     "id": "content-sfdc-interview-prep-salesforce-interview-prep-pdf",
@@ -1052,8 +1052,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Salesforce Interview Prep.pdf",
     "fileName": "Salesforce Interview Prep.pdf",
     "size": 7835494,
-    "modifiedMs": 1776395506000,
-    "version": "7835494-1776395506000"
+    "modifiedMs": 1796642091253,
+    "version": "7835494-1796642091253"
   },
   {
     "id": "content-sfdc-interview-prep-triggers-avoid-recursion-triggers-png",
@@ -1064,8 +1064,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Triggers/Avoid_Recursion_Triggers.png",
     "fileName": "Avoid_Recursion_Triggers.png",
     "size": 1600339,
-    "modifiedMs": 1777265246000,
-    "version": "1600339-1777265246000"
+    "modifiedMs": 1796642086202,
+    "version": "1600339-1796642086202"
   },
   {
     "id": "content-sfdc-interview-prep-triggers-beforevsaftertriggers-png",
@@ -1076,8 +1076,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Triggers/beforeVSAfterTriggers.png",
     "fileName": "beforeVSAfterTriggers.png",
     "size": 6128237,
-    "modifiedMs": 1776238078000,
-    "version": "6128237-1776238078000"
+    "modifiedMs": 1796642085916,
+    "version": "6128237-1796642085916"
   },
   {
     "id": "content-sfdc-interview-prep-triggers-recursiontriggers-png",
@@ -1088,8 +1088,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Triggers/recursionTriggers.png",
     "fileName": "recursionTriggers.png",
     "size": 6480252,
-    "modifiedMs": 1776238384000,
-    "version": "6480252-1776238384000"
+    "modifiedMs": 1796642081085,
+    "version": "6480252-1796642081085"
   },
   {
     "id": "content-sfdc-interview-prep-triggers-rollupsummary-png",
@@ -1100,8 +1100,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Triggers/RollUpSummary.png",
     "fileName": "RollUpSummary.png",
     "size": 689766,
-    "modifiedMs": 1776669834000,
-    "version": "689766-1776669834000"
+    "modifiedMs": 1796642085634,
+    "version": "689766-1796642085634"
   },
   {
     "id": "content-sfdc-interview-prep-triggers-triggers-best-practices-png",
@@ -1112,8 +1112,8 @@ window.STUDY_ASSETS = [
     "path": "content/SFDC Interview PREP/Triggers/Triggers_Best_Practices.png",
     "fileName": "Triggers_Best_Practices.png",
     "size": 6890782,
-    "modifiedMs": 1776353430000,
-    "version": "6890782-1776353430000"
+    "modifiedMs": 1796642080592,
+    "version": "6890782-1796642080592"
   }
 ];
 window.STUDY_TOPICS = [
@@ -1131,6 +1131,6 @@ window.STUDY_TOPICS = [
   "Triggers"
 ];
 window.STUDY_MANIFEST_META = {
-  "generatedAt": "11/10/2026, 3:43:14 pm",
+  "generatedAt": "12/7/2026, 11:18:55 AM",
   "total": 93
 };

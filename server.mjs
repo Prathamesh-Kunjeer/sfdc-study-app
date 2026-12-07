@@ -8,7 +8,7 @@ const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const contentRoot = join(root, "content");
 const manifestPath = join(root, "data.js");
 const host = process.env.HOST || "0.0.0.0";
-const port = Number(process.env.PORT || 4173);
+const port = Number(process.env.PORT || 3000);
 const supportedExtensions = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".pdf"]);
 
 const types = {
